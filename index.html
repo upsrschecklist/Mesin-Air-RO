@@ -207,7 +207,7 @@
                 </div>
                 <div class="field-row-group">
                     <div class="field-row"><span class="field-label">5. Pengisian Garam</span><select id="air_garam" onchange="toggleGaram(this)"><option value="Tidak">Tidak</option><option value="Isi">Isi</option></select></div>
-                    <div id="catatan_garam_container" style="display:none; padding:0 12px 8px 12px;"><input type="number" id="jumlah_garam" placeholder="Diisi berapa kg?" style="width:100%; padding:6px; border:1px solid var(--border-color); border-radius:4px; font-size:11px; font-family:inherit;"></div>
+                    <div id="catatan_garam_container" style="display:none; padding:0 12px 8px 12px;"><input type="number" id="jumlah_garam" placeholder="Wajib masukkan jumlah (Kg)..." style="width:100%; padding:6px; border:1px solid var(--border-color); border-radius:4px; font-size:11px; font-family:inherit;"></div>
                 </div>
 
                 <div class="section-header">🚰 2. Air Baku Filter</div>
@@ -874,6 +874,9 @@
             let troubleLines = [];
             let hasCatatan = false;
             let catatanText = '';
+            
+            // Variabel khusus untuk menangkap status garam
+            let infoGaram = ''; 
 
             (item.laporan || '').split('\n').forEach(line => {
                 if (line.includes('[PENGECEKAN RO MINGGUAN]')) return;
@@ -884,6 +887,12 @@
                         catatanText = line.replace('• Catatan Tambahan:', '').trim();
                     }
                     return;
+                }
+
+                // Tangkap data garam agar tidak tersaring/hilang
+                if (line.includes('Pengisian Garam:')) {
+                    infoGaram = line.replace('• ', '').trim();
+                    return; 
                 }
 
                 if (line.includes('Trouble') || line.includes('Kotor') || line.includes('Mati') || line.includes('Kurang') || line.includes('Bermasalah')) {
@@ -911,6 +920,14 @@
             } else {
                 statusHtml += `<div style="color:var(--brand-green); font-size:11px; font-weight:600; margin-bottom:8px; display:flex; align-items:center; gap:4px;"><span>✅</span> Parameter lainnya aman</div>`;
                 statusHtml += `<div style="border-left:2px solid var(--danger); padding-left:6px; margin-left:2px;">${troubleLines.join('')}</div>`;
+            }
+
+            // Render status Garam (Akan selalu muncul di bawah status utama)
+            if (infoGaram) {
+                let badgeStyle = infoGaram.includes('Tidak') 
+                    ? 'background:#f1f5f9; color:#64748b; border: 1px solid #e2e8f0;' 
+                    : 'background:#eff6ff; color:#1d4ed8; border: 1px solid #bfdbfe; font-weight: 700;';
+                statusHtml += `<div style="margin-top:6px; margin-bottom:2px; font-size:10px; padding:4px 8px; border-radius:4px; display:inline-block; ${badgeStyle}">🧂 ${infoGaram}</div>`;
             }
 
             if (hasCatatan) {
