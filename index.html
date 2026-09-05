@@ -140,7 +140,7 @@
                 <p>RS HERMINA SOLO</p>
             </div>
         </div>
-        <!-- STATUS BADGE DINAMIS (Menunggu sinkronisasi load data) -->
+        <!-- STATUS BADGE DINAMIS -->
         <div class="status-badge-server" id="serverStatusBadge">⏳ Menghubungkan ke Server...</div>
     </div>
 
@@ -160,7 +160,6 @@
             </div>
 
             <form id="weeklyForm" class="no-print">
-                
                 <div class="section-header">📅 Waktu & Teknisi</div>
                 <div style="display: flex; gap: 8px; margin-bottom: 8px;">
                     <div style="flex:1;">
@@ -181,19 +180,13 @@
 
                 <div class="section-header">🚰 1. Air Baku & Media Filter</div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">1. Torn Penampungan</span>
-                        <select id="air_torn" onchange="toggleCatatan(this, 'catatan_torn')"><option value="Penuh (Normal)">Penuh (Normal)</option><option value="Bermasalah">Bermasalah</option></select>
-                    </div><input type="text" id="catatan_torn" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
+                    <div class="field-row"><span class="field-label">1. Torn Penampungan</span><select id="air_torn" onchange="toggleCatatan(this, 'catatan_torn')"><option value="Penuh (Normal)">Penuh (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_torn" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">2. Pompa Distribusi</span>
-                        <select id="air_pompa" onchange="toggleCatatan(this, 'catatan_pompa')"><option value="Auto">Auto</option><option value="Manual">Manual</option><option value="Bermasalah">Bermasalah</option></select>
-                    </div><input type="text" id="catatan_pompa" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
+                    <div class="field-row"><span class="field-label">2. Pompa Distribusi</span><select id="air_pompa" onchange="toggleCatatan(this, 'catatan_pompa')"><option value="Auto">Auto</option><option value="Manual">Manual</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_pompa" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">3. Selenoid & Sensor Apung</span>
-                        <select id="air_selenoid" onchange="toggleCatatan(this, 'catatan_air_selenoid')"><option value="Berfungsi (Normal)">Berfungsi (Normal)</option><option value="Bermasalah">Bermasalah</option></select>
-                    </div><input type="text" id="catatan_air_selenoid" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
+                    <div class="field-row"><span class="field-label">3. Selenoid & Sensor Apung</span><select id="air_selenoid" onchange="toggleCatatan(this, 'catatan_air_selenoid')"><option value="Berfungsi (Normal)">Berfungsi (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_air_selenoid" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group" style="padding-top:8px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 12px;">
@@ -324,7 +317,7 @@
             </form>
 
             <div style="margin-top: 24px;">
-                <!-- KOP SURAT CETAK PDF (Hanya muncul saat print/PDF) -->
+                <!-- KOP SURAT CETAK PDF -->
                 <div class="print-header">
                     <h3>RS HERMINA SOLO</h3>
                     <h4>LAPORAN PENGECEKAN MESIN PRODUKSI AIR RO</h4>
@@ -365,19 +358,37 @@
                 
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;"><span style="font-size:12px; font-weight:700;">2. FILTER CARTRIDGE PRODUKSI</span><span style="font-size:9px; background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">🕒 TRIWULAN</span></div><div id="partGroup2" style="margin-top:6px;"></div>
                 
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;"><span style="font-size:12px; font-weight:700;">3. FILTER BAKTERIAL</span><span style="font-size:9px; background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">🕒 TRIWULAN</span></div><div id="partGroup3" style="margin-top:6px;"></div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;"><span style="font-size:12px; font-weight:700;">3. FILTER BAKTERIAL ( 0,22")</span><span style="font-size:9px; background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">🕒 TRIWULAN</span></div><div id="partGroup3" style="margin-top:6px;"></div>
                 
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;"><span style="font-size:12px; font-weight:700;">4. LAMPU SINAR UV</span><span style="font-size:9px; background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">🕒 ± 1 TAHUN</span></div><div id="partGroup4" style="margin-top:6px;"></div>
             </div>
 
             <div style="margin-top:24px;">
+                <!-- KOP SURAT PDF PENGGANTIAN PART -->
                 <div class="print-header">
                     <h3>RS HERMINA SOLO</h3>
                     <h4>LAPORAN PENGGANTIAN PART MESIN RO</h4>
-                    <p>Database Riwayat Pergantian Komponen</p>
+                    <p id="printPartFilterText">Database Riwayat Pergantian Komponen</p>
                 </div>
+                
                 <div class="section-header">🕒 RIWAYAT PENGGANTIAN PART</div>
+
+                <!-- ==================== TAMBAHAN FILTER PART ==================== -->
+                <div class="no-print" style="display:flex; gap:8px; margin-bottom:10px;">
+                    <select id="filterPartItem" onchange="renderPartHistory()" style="flex:1;">
+                        <option value="">Semua Item Part</option>
+                        <!-- Opsi akan diisi dinamis oleh JS -->
+                    </select>
+                    <select id="filterPartTahun" onchange="renderPartHistory()" style="width:100px;">
+                        <option value="">Semua Tahun</option>
+                        <option value="2025">2025</option>
+                        <option value="2026" selected>2026</option>
+                        <option value="2027">2027</option>
+                    </select>
+                </div>
+
                 <button class="btn-pdf no-print" onclick="window.print()" style="background:#d97706;">📑 Unduh PDF Riwayat Part</button>
+                
                 <div class="table-responsive">
                     <table class="styled-table">
                         <thead><tr><th>Tanggal & Petugas</th><th>Nama Part</th><th>Catatan</th></tr></thead>
@@ -395,7 +406,7 @@
     <img class="modal-content" id="modalImage">
 </div>
 
-<!-- ==================== TAMBAHAN MODAL PENGGANTIAN PART ==================== -->
+<!-- ==================== MODAL PENGGANTIAN PART ==================== -->
 <div id="partModal" class="modal">
     <div class="modal-content" style="background: white; padding: 20px; width: 400px; max-width: 90%; display: flex; flex-direction: column; gap: 10px;">
         <div class="section-header" style="margin-top: 0; margin-bottom: 5px;">🛠️ CATAT GANTI PART</div>
@@ -453,7 +464,6 @@
 </div>
 
 <script>
-    // URL WEB APP ANDA
     const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbz6v9Wt5TFKP26HSD7ZYSTVez_0AVZaZ3t-k_soQqTfIHLLC6YZK7lt_ODwi_-C8bp_TA/exec";
 
     const partsList = {
@@ -559,6 +569,21 @@
         });
     }
     renderPartCards();
+
+    // =============== TAMBAHAN FUNGSI ISI OPSI FILTER PART ===============
+    function populatePartFilter() {
+        const select = document.getElementById('filterPartItem');
+        Object.keys(partsList).forEach(gKey => {
+            partsList[gKey].forEach(item => {
+                const option = document.createElement('option');
+                option.value = item.name;
+                option.text = item.name;
+                select.appendChild(option);
+            });
+        });
+    }
+    populatePartFilter(); // Eksekusi saat load
+    // ====================================================================
 
     function updatePartCardsStatus() {
         let latestReplacements = {};
@@ -696,7 +721,6 @@
         closePartModal();
     }
 
-    // ✅ DIPERBARUI: LOGIC TARIK DATA DENGAN BADGE KONEKSI DINAMIS
     function fetchData() {
         if (!navigator.onLine) {
             updateServerBadge(false, "Offline / Tanpa Internet");
@@ -714,7 +738,6 @@
                     checkWeeklyStatus(); 
                     updatePartCardsStatus(); 
                     
-                    // Update badge menjadi hijau karena berhasil terhubung
                     updateServerBadge(true, "✔ Terhubung dengan Server");
                 } else {
                     updateServerBadge(false, "⚠️ Format Data Server Salah");
@@ -726,7 +749,6 @@
             });
     }
 
-    // Fungsi pembantu untuk mengubah warna dan teks badge server di atas
     function updateServerBadge(isConnected, message) {
         const badge = document.getElementById('serverStatusBadge');
         badge.innerText = message;
@@ -874,8 +896,6 @@
             let troubleLines = [];
             let hasCatatan = false;
             let catatanText = '';
-            
-            // Variabel khusus untuk menangkap status garam
             let infoGaram = ''; 
 
             (item.laporan || '').split('\n').forEach(line => {
@@ -889,7 +909,6 @@
                     return;
                 }
 
-                // Tangkap data garam agar tidak tersaring/hilang
                 if (line.includes('Pengisian Garam:')) {
                     infoGaram = line.replace('• ', '').trim();
                     return; 
@@ -922,7 +941,6 @@
                 statusHtml += `<div style="border-left:2px solid var(--danger); padding-left:6px; margin-left:2px;">${troubleLines.join('')}</div>`;
             }
 
-            // Render status Garam (Akan selalu muncul di bawah status utama)
             if (infoGaram) {
                 let badgeStyle = infoGaram.includes('Tidak') 
                     ? 'background:#f1f5f9; color:#64748b; border: 1px solid #e2e8f0;' 
@@ -940,24 +958,90 @@
         tbody.innerHTML = html;
     }
 
+    // =============== FUNGSI RENDER RIWAYAT PART DIPERBARUI (GROUPING) ===============
     function renderPartHistory() {
         const tbody = document.getElementById('partHistoryBody');
-        let filtered = reportHistory.filter(x => x.jenisLaporan === 'Penggantian Part RO');
-        if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Belum ada riwayat penggantian part.</td></tr>`; return; }
+        const fItem = document.getElementById('filterPartItem').value;
+        const fTahun = document.getElementById('filterPartTahun').value;
+
+        // Update keterangan PDF agar mengikuti filter aktif
+        let pdfText = "Database Riwayat Pergantian Komponen";
+        if (fItem || fTahun) {
+            pdfText = `Menampilkan: ${fItem ? fItem : 'Semua Item'} | Tahun: ${fTahun ? fTahun : 'Semua'}`;
+        }
+        document.getElementById('printPartFilterText').innerText = pdfText;
+
+        // 1. Filter berdasarkan jenis, part, dan tahun
+        let filtered = reportHistory.filter(x => {
+            if (x.jenisLaporan !== 'Penggantian Part RO') return false;
+            
+            let p = x.laporan.split('|');
+            let namaPart = p[1] ? p[1].trim() : '';
+            
+            let matchItem = (fItem === "") || (namaPart === fItem);
+            let matchTahun = (fTahun === "") || (x.waktu.includes(fTahun));
+            
+            return matchItem && matchTahun && namaPart !== ''; 
+        });
+
+        if (filtered.length === 0) { 
+            tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Belum ada riwayat penggantian part.</td></tr>`; 
+            return; 
+        }
+
+        // 2. Kelompokkan data berdasarkan Nama Part (Grouping)
+        let groupedData = {};
+        filtered.forEach(item => {
+            let p = item.laporan.split('|');
+            let namaPart = p[1] ? p[1].trim() : 'Lainnya';
+            if (!groupedData[namaPart]) {
+                groupedData[namaPart] = [];
+            }
+            groupedData[namaPart].push(item);
+        });
         
         let html = '';
-        filtered.reverse().forEach(item => {
-            let p = item.laporan.split('|');
-            let dDate = item.waktu.includes('T') ? item.waktu.replace('T', ' ').substring(0, 16) : item.waktu;
+        
+        // 3. Loop setiap grup part (Diurutkan sesuai abjad nama part agar rapi)
+        Object.keys(groupedData).sort().forEach(partName => {
             
-            let fHtml = item.foto && item.foto.length > 50 
-                ? `<br><img src="${item.foto}" style="width:45px; height:45px; object-fit:cover; border-radius:4px; cursor:pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.2); margin-top:6px;" onclick="openPhotoModal('${item.foto}')">` 
-                : '';
+            // Tambahkan Baris Judul (Header Grup) pemisah antar part
+            html += `
+                <tr style="background-color: #e2e8f0; border-top: 2px solid #94a3b8;">
+                    <td colspan="3" style="text-align:center; font-weight:800; color:var(--brand-navy); font-size:12px; padding: 10px; letter-spacing: 0.5px;">
+                        🛠️ ITEM PART: ${partName.toUpperCase()}
+                    </td>
+                </tr>
+            `;
 
-            html += `<tr><td><b>${dDate}</b><br>👤 ${item.petugas}</td><td><strong style="color:var(--brand-blue);">${p[1] || '-'}</strong></td><td>${p[2] || '-'}${fHtml}</td></tr>`;
+            // Urutkan data di dalam grup ini berdasarkan waktu descending (tanggal terbaru selalu di atas)
+            let groupItems = groupedData[partName];
+            groupItems.sort((a, b) => {
+                let dateA = new Date(a.waktu.replace(' ', 'T'));
+                let dateB = new Date(b.waktu.replace(' ', 'T'));
+                return dateB - dateA;
+            });
+
+            // Render baris untuk tiap riwayat di part ini
+            groupItems.forEach(item => {
+                let p = item.laporan.split('|');
+                let dDate = item.waktu.includes('T') ? item.waktu.replace('T', ' ').substring(0, 16) : item.waktu;
+                
+                let fHtml = item.foto && item.foto.length > 50 
+                    ? `<br><img src="${item.foto}" style="width:45px; height:45px; object-fit:cover; border-radius:4px; cursor:pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.2); margin-top:6px;" onclick="openPhotoModal('${item.foto}')">` 
+                    : '';
+
+                html += `<tr>
+                            <td><b>${dDate}</b><br><span style="color:#64748b;">👤 ${item.petugas}</span></td>
+                            <td><strong style="color:var(--brand-blue);">${p[1] || '-'}</strong></td>
+                            <td>${p[2] || '-'}${fHtml}</td>
+                         </tr>`;
+            });
         });
+        
         tbody.innerHTML = html;
     }
+    // ====================================================================================
 
     function openPhotoModal(src) { document.getElementById('modalImage').src = src; document.getElementById('photoModal').style.display = 'flex'; }
     function closePhotoModal() { document.getElementById('photoModal').style.display = 'none'; }
