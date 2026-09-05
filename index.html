@@ -108,7 +108,12 @@
         .table-responsive { overflow-x: auto; margin-top: 10px; }
         table.styled-table { width: 100%; border-collapse: collapse; font-size: 11px; }
         table.styled-table th, table.styled-table td { padding: 8px; border: 1px solid var(--border-color); text-align: left; vertical-align: top; }
-        table.styled-table th { background: #f8fafc; font-weight: 700; }
+        table.styled-table th { background: #f8fafc; font-weight: 700; text-align: center; }
+        table.styled-table td { text-align: center; }
+        table.styled-table td:first-child { text-align: left; }
+
+        /* DROPDOWN MATRIX TAHUN */
+        .matrix-select { padding: 4px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 11px; font-weight: 700; color: var(--brand-navy); background: white; cursor: pointer; text-align: center; }
 
         /* OVERLAY LOADING & MODAL */
         #loadingOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.85); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; font-weight: bold; color: var(--brand-navy); }
@@ -121,6 +126,22 @@
             .app-container { max-width: 100%; border: none; box-shadow: none; }
             .print-header { display: block !important; }
             table.styled-table th, table.styled-table td { font-size: 10px !important; padding: 6px !important; }
+            .table-responsive { overflow: visible !important; }
+            .cell-log { margin-bottom: 4px !important; border-bottom: 1px solid #e2e8f0 !important; }
+            
+            /* Trik agar Select Option jadi teks biasa saat di Print PDF */
+            .matrix-select { 
+                border: none !important; 
+                background: transparent !important; 
+                -webkit-appearance: none !important; 
+                -moz-appearance: none !important; 
+                appearance: none !important; 
+                padding: 0 !important; 
+                font-size: 11px !important; 
+                color: var(--brand-navy) !important;
+                font-weight: 800 !important;
+            }
+            .matrix-select::-ms-expand { display: none !important; }
         }
     </style>
 </head>
@@ -333,7 +354,7 @@
                         <option value="07">Juli</option><option value="08" selected>Agustus</option><option value="09">September</option>
                         <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
                     </select>
-                    <select id="filterTahun" onchange="renderWeeklyHistory()" style="width:100px;">
+                    <select id="filterTahunA" id="filterTahun" onchange="renderWeeklyHistory()" style="width:100px;">
                         <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
                     </select>
                 </div>
@@ -367,33 +388,17 @@
                 <!-- KOP SURAT PDF PENGGANTIAN PART -->
                 <div class="print-header">
                     <h3>RS HERMINA SOLO</h3>
-                    <h4>LAPORAN PENGGANTIAN PART MESIN RO</h4>
-                    <p id="printPartFilterText">Database Riwayat Pergantian Komponen</p>
+                    <h4>JADWAL & MATRIKS PENGGANTIAN PART MESIN RO</h4>
+                    <p id="printPartFilterText">Database Riwayat Pergantian Komponen per Periode</p>
                 </div>
                 
-                <div class="section-header">🕒 RIWAYAT PENGGANTIAN PART</div>
+                <div class="section-header">🕒 MATRIKS RIWAYAT PART</div>
 
-                <!-- ==================== TAMBAHAN FILTER PART ==================== -->
-                <div class="no-print" style="display:flex; gap:8px; margin-bottom:10px;">
-                    <select id="filterPartItem" onchange="renderPartHistory()" style="flex:1;">
-                        <option value="">Semua Item Part</option>
-                        <!-- Opsi akan diisi dinamis oleh JS -->
-                    </select>
-                    <select id="filterPartTahun" onchange="renderPartHistory()" style="width:100px;">
-                        <option value="">Semua Tahun</option>
-                        <option value="2025">2025</option>
-                        <option value="2026" selected>2026</option>
-                        <option value="2027">2027</option>
-                    </select>
-                </div>
-
-                <button class="btn-pdf no-print" onclick="window.print()" style="background:#d97706;">📑 Unduh PDF Riwayat Part</button>
+                <button class="btn-pdf no-print" onclick="window.print()" style="background:#d97706; margin-bottom: 12px;">📑 Unduh PDF Matriks Part</button>
                 
-                <div class="table-responsive">
-                    <table class="styled-table">
-                        <thead><tr><th>Tanggal & Petugas</th><th>Nama Part</th><th>Catatan</th></tr></thead>
-                        <tbody id="partHistoryBody"><tr><td colspan="3" style="text-align:center;">Belum ada riwayat penggantian part.</td></tr></tbody>
-                    </table>
+                <!-- Kontainer untuk tabel matriks dinamis -->
+                <div id="partHistoryTableContainer" class="table-responsive">
+                    <div style="text-align:center; padding: 20px;">Memuat Matriks Part...</div>
                 </div>
             </div>
         </div>
@@ -477,6 +482,34 @@
     let currentPhotoBase64 = "";
     let partPhotoBase64 = ""; 
     let pendingIssues = [];
+
+    // ==========================================
+    // STATE UNTUK FILTER MATRIX TAHUN CUSTOM
+    // ==========================================
+    let currentYear = new Date().getFullYear();
+    let matrixYears = {
+        tw: currentYear,
+        y1_1: currentYear,
+        y1_2: currentYear + 1,
+        y1_3: currentYear + 2,
+        y2_1: currentYear,
+        y2_2: currentYear + 2,
+        y2_3: currentYear + 4
+    };
+
+    function updateMatrixYear(key, value) {
+        matrixYears[key] = parseInt(value);
+        renderPartHistory();
+    }
+
+    function generateYearOptions(selectedYear) {
+        let opts = '';
+        for(let y = 2024; y <= 2035; y++) {
+            opts += `<option value="${y}" ${y === selectedYear ? 'selected' : ''}>${y}</option>`;
+        }
+        return opts;
+    }
+    // ==========================================
 
     function setNow() {
         const now = new Date();
@@ -569,21 +602,6 @@
         });
     }
     renderPartCards();
-
-    // =============== TAMBAHAN FUNGSI ISI OPSI FILTER PART ===============
-    function populatePartFilter() {
-        const select = document.getElementById('filterPartItem');
-        Object.keys(partsList).forEach(gKey => {
-            partsList[gKey].forEach(item => {
-                const option = document.createElement('option');
-                option.value = item.name;
-                option.text = item.name;
-                select.appendChild(option);
-            });
-        });
-    }
-    populatePartFilter(); // Eksekusi saat load
-    // ====================================================================
 
     function updatePartCardsStatus() {
         let latestReplacements = {};
@@ -874,7 +892,7 @@
     function renderWeeklyHistory() {
         const tbody = document.getElementById('weeklyHistoryBody');
         const fB = document.getElementById('filterBulan').value;
-        const fT = document.getElementById('filterTahun').value;
+        const fT = document.getElementById('filterTahunA').value;
 
         const monthNamesObj = {"": "Semua Bulan", "01": "Januari", "02": "Februari", "03": "Maret", "04": "April", "05": "Mei", "06": "Juni", "07": "Juli", "08": "Agustus", "09": "September", "10": "Oktober", "11": "November", "12": "Desember"};
         document.getElementById('printPeriodText').innerText = `Periode: ${monthNamesObj[fB]} ${fT}`;
@@ -958,93 +976,148 @@
         tbody.innerHTML = html;
     }
 
-    // =============== FUNGSI RENDER RIWAYAT PART DIPERBARUI (GROUPING) ===============
+    // ==============================================================================
+    // FUNGSI RENDER MATRIKS JADWAL (DENGAN CUSTOM DROPDOWN)
+    // ==============================================================================
     function renderPartHistory() {
-        const tbody = document.getElementById('partHistoryBody');
-        const fItem = document.getElementById('filterPartItem').value;
-        const fTahun = document.getElementById('filterPartTahun').value;
+        const container = document.getElementById('partHistoryTableContainer');
 
-        // Update keterangan PDF agar mengikuti filter aktif
-        let pdfText = "Database Riwayat Pergantian Komponen";
-        if (fItem || fTahun) {
-            pdfText = `Menampilkan: ${fItem ? fItem : 'Semua Item'} | Tahun: ${fTahun ? fTahun : 'Semua'}`;
-        }
-        document.getElementById('printPartFilterText').innerText = pdfText;
-
-        // 1. Filter berdasarkan jenis, part, dan tahun
-        let filtered = reportHistory.filter(x => {
-            if (x.jenisLaporan !== 'Penggantian Part RO') return false;
-            
-            let p = x.laporan.split('|');
-            let namaPart = p[1] ? p[1].trim() : '';
-            
-            let matchItem = (fItem === "") || (namaPart === fItem);
-            let matchTahun = (fTahun === "") || (x.waktu.includes(fTahun));
-            
-            return matchItem && matchTahun && namaPart !== ''; 
-        });
-
-        if (filtered.length === 0) { 
-            tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Belum ada riwayat penggantian part.</td></tr>`; 
-            return; 
-        }
-
-        // 2. Kelompokkan data berdasarkan Nama Part (Grouping)
-        let groupedData = {};
-        filtered.forEach(item => {
-            let p = item.laporan.split('|');
-            let namaPart = p[1] ? p[1].trim() : 'Lainnya';
-            if (!groupedData[namaPart]) {
-                groupedData[namaPart] = [];
-            }
-            groupedData[namaPart].push(item);
-        });
-        
-        let html = '';
-        
-        // 3. Loop setiap grup part (Diurutkan sesuai abjad nama part agar rapi)
-        Object.keys(groupedData).sort().forEach(partName => {
-            
-            // Tambahkan Baris Judul (Header Grup) pemisah antar part
-            html += `
-                <tr style="background-color: #e2e8f0; border-top: 2px solid #94a3b8;">
-                    <td colspan="3" style="text-align:center; font-weight:800; color:var(--brand-navy); font-size:12px; padding: 10px; letter-spacing: 0.5px;">
-                        🛠️ ITEM PART: ${partName.toUpperCase()}
-                    </td>
-                </tr>
-            `;
-
-            // Urutkan data di dalam grup ini berdasarkan waktu descending (tanggal terbaru selalu di atas)
-            let groupItems = groupedData[partName];
-            groupItems.sort((a, b) => {
-                let dateA = new Date(a.waktu.replace(' ', 'T'));
-                let dateB = new Date(b.waktu.replace(' ', 'T'));
-                return dateB - dateA;
+        let logsByPart = {};
+        Object.keys(partsList).forEach(gKey => {
+            partsList[gKey].forEach(part => {
+                logsByPart[part.name] = [];
             });
+        });
 
-            // Render baris untuk tiap riwayat di part ini
-            groupItems.forEach(item => {
+        reportHistory.forEach(item => {
+            if (item.jenisLaporan === 'Penggantian Part RO') {
                 let p = item.laporan.split('|');
-                let dDate = item.waktu.includes('T') ? item.waktu.replace('T', ' ').substring(0, 16) : item.waktu;
-                
-                let fHtml = item.foto && item.foto.length > 50 
-                    ? `<br><img src="${item.foto}" style="width:45px; height:45px; object-fit:cover; border-radius:4px; cursor:pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.2); margin-top:6px;" onclick="openPhotoModal('${item.foto}')">` 
-                    : '';
-
-                html += `<tr>
-                            <td><b>${dDate}</b><br><span style="color:#64748b;">👤 ${item.petugas}</span></td>
-                            <td><strong style="color:var(--brand-blue);">${p[1] || '-'}</strong></td>
-                            <td>${p[2] || '-'}${fHtml}</td>
-                         </tr>`;
-            });
+                let namaPart = p[1] ? p[1].trim() : '';
+                if (logsByPart[namaPart] !== undefined) {
+                    logsByPart[namaPart].push(item);
+                }
+            }
         });
-        
-        tbody.innerHTML = html;
-    }
-    // ====================================================================================
 
-    function openPhotoModal(src) { document.getElementById('modalImage').src = src; document.getElementById('photoModal').style.display = 'flex'; }
-    function closePhotoModal() { document.getElementById('photoModal').style.display = 'none'; }
+        let html = '';
+
+        // 1. --- TABEL TRIWULAN ---
+        let triwulanParts = [...partsList.group2, ...partsList.group3];
+        html += `<div class="sub-section-header bg-hd-reguler" style="margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
+                    <span>⏱️ INTERVAL TRIWULAN</span>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <span class="no-print" style="font-size:10px; color:#1e40af;">Pilih Tahun:</span>
+                        <select class="matrix-select" onchange="updateMatrixYear('tw', this.value)">
+                            ${generateYearOptions(matrixYears.tw)}
+                        </select>
+                    </div>
+                 </div>`;
+        html += `<table class="styled-table" style="margin-bottom:20px; table-layout: fixed; word-wrap: break-word;">
+                    <thead>
+                        <tr>
+                            <th style="width:20%">Nama Part</th>
+                            <th style="width:20%">TW 1<br><span style="font-size:9px; color:#64748b;">(Jan-Mar)</span></th>
+                            <th style="width:20%">TW 2<br><span style="font-size:9px; color:#64748b;">(Apr-Jun)</span></th>
+                            <th style="width:20%">TW 3<br><span style="font-size:9px; color:#64748b;">(Jul-Sep)</span></th>
+                            <th style="width:20%">TW 4<br><span style="font-size:9px; color:#64748b;">(Okt-Des)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+        triwulanParts.forEach(part => {
+            let logs = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.tw.toString()));
+            let tw1='', tw2='', tw3='', tw4='';
+            
+            logs.forEach(l => {
+                let month = parseInt(l.waktu.substring(5, 7));
+                let content = formatCell(l);
+                if (month >= 1 && month <= 3) tw1 += content;
+                else if (month >= 4 && month <= 6) tw2 += content;
+                else if (month >= 7 && month <= 9) tw3 += content;
+                else if (month >= 10 && month <= 12) tw4 += content;
+            });
+
+            html += `<tr>
+                        <td><b>${part.name}</b></td>
+                        <td>${tw1 || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td>${tw2 || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td>${tw3 || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td>${tw4 || '<span style="color:#cbd5e1">-</span>'}</td>
+                     </tr>`;
+        });
+        html += `</tbody></table>`;
+
+        // 2. --- TABEL 1 TAHUNAN ---
+        let tahunanParts = [...partsList.group4];
+        html += `<div class="sub-section-header bg-hd-isolasi">⏱️ INTERVAL 1 TAHUN</div>`;
+        html += `<table class="styled-table" style="margin-bottom:20px; table-layout: fixed; word-wrap: break-word;">
+                    <thead>
+                        <tr>
+                            <th style="width:25%">Nama Part</th>
+                            <th style="width:25%"><span class="no-print" style="font-size:10px; font-weight:normal;">Thn: </span><select class="matrix-select" onchange="updateMatrixYear('y1_1', this.value)">${generateYearOptions(matrixYears.y1_1)}</select></th>
+                            <th style="width:25%"><span class="no-print" style="font-size:10px; font-weight:normal;">Thn: </span><select class="matrix-select" onchange="updateMatrixYear('y1_2', this.value)">${generateYearOptions(matrixYears.y1_2)}</select></th>
+                            <th style="width:25%"><span class="no-print" style="font-size:10px; font-weight:normal;">Thn: </span><select class="matrix-select" onchange="updateMatrixYear('y1_3', this.value)">${generateYearOptions(matrixYears.y1_3)}</select></th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+        tahunanParts.forEach(part => {
+            let logsCol1 = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.y1_1.toString()));
+            let logsCol2 = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.y1_2.toString()));
+            let logsCol3 = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.y1_3.toString()));
+            html += `<tr>
+                        <td><b>${part.name}</b></td>
+                        <td>${logsCol1.map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td>${logsCol2.map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td>${logsCol3.map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
+                     </tr>`;
+        });
+        html += `</tbody></table>`;
+
+        // 3. --- TABEL 2 TAHUNAN ---
+        let duaTahunParts = [...partsList.group1];
+        html += `<div class="sub-section-header bg-cssu">⏱️ INTERVAL 2 TAHUN</div>`;
+        html += `<table class="styled-table" style="margin-bottom:20px; table-layout: fixed; word-wrap: break-word;">
+                    <thead>
+                        <tr>
+                            <th style="width:25%">Nama Part</th>
+                            <th style="width:25%"><span class="no-print" style="font-size:10px; font-weight:normal;">Thn: </span><select class="matrix-select" onchange="updateMatrixYear('y2_1', this.value)">${generateYearOptions(matrixYears.y2_1)}</select></th>
+                            <th style="width:25%"><span class="no-print" style="font-size:10px; font-weight:normal;">Thn: </span><select class="matrix-select" onchange="updateMatrixYear('y2_2', this.value)">${generateYearOptions(matrixYears.y2_2)}</select></th>
+                            <th style="width:25%"><span class="no-print" style="font-size:10px; font-weight:normal;">Thn: </span><select class="matrix-select" onchange="updateMatrixYear('y2_3', this.value)">${generateYearOptions(matrixYears.y2_3)}</select></th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+        duaTahunParts.forEach(part => {
+            let logsCol1 = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.y2_1.toString()));
+            let logsCol2 = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.y2_2.toString()));
+            let logsCol3 = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.y2_3.toString()));
+            html += `<tr>
+                        <td><b>${part.name}</b></td>
+                        <td>${logsCol1.map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td>${logsCol2.map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td>${logsCol3.map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
+                     </tr>`;
+        });
+        html += `</tbody></table>`;
+
+        container.innerHTML = html;
+    }
+
+    function formatCell(item) {
+        let p = item.laporan.split('|');
+        let dDate = item.waktu.includes('T') ? item.waktu.replace('T', ' ').substring(0, 10) : item.waktu.substring(0, 10);
+        let catatan = p[2] || '-';
+        
+        let fHtml = item.foto && item.foto.length > 50
+            ? `<br><img src="${item.foto}" style="width:35px; height:35px; object-fit:cover; border-radius:4px; cursor:pointer; margin-top:4px;" onclick="openPhotoModal('${item.foto}')">`
+            : '';
+            
+        return `<div class="cell-log" style="padding-bottom:6px; margin-bottom:6px; border-bottom:1px dashed #e2e8f0;">
+                    <div style="font-size:10px; font-weight:700; color:var(--brand-blue);">${dDate}</div>
+                    <div style="font-size:9px; color:#64748b;">👤 ${item.petugas}</div>
+                    <div style="font-size:10px; margin-top:2px;">${catatan}${fHtml}</div>
+                </div>`;
+    }
+
+    // ==============================================================================
 
     document.getElementById('weeklyForm').addEventListener('submit', function(e) {
         e.preventDefault();
