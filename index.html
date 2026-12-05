@@ -18,9 +18,14 @@
             --text-muted: #64748b;
             --border-color: #e2e8f0;
             --danger: #ef4444;
+            --danger-dark: #b91c1c;
             --danger-bg: #fef2f2;
             --warning: #f59e0b;
+            --warning-dark: #92400e;
             --warning-bg: #fffbeb;
+            --info-dark: #1d4ed8;
+            --info-bg: #eff6ff;
+            --info-border: #bfdbfe;
             --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
             --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
             --radius-md: 8px;
@@ -38,11 +43,13 @@
         .app-header p { margin: 0; font-size: 12px; opacity: 0.8; }
         .status-badge-server { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(252,211,77,0.3); margin-top: 10px; transition: 0.3s; }
 
-        /* KOP SURAT KHUSUS CETAK PDF */
-        .print-header { display: none; text-align: center; margin-bottom: 20px; border-bottom: 2px solid #0f172a; padding-bottom: 10px; }
-        .print-header h3 { margin: 0; font-size: 16px; font-weight: 700; text-transform: uppercase; color: #0f172a; }
-        .print-header h4 { margin: 4px 0; font-size: 13px; font-weight: 600; color: #1e293b; }
-        .print-header p { margin: 2px 0 0 0; font-size: 11px; color: #475569; font-weight: 500; }
+        /* KOP SURAT & FOOTER KHUSUS CETAK PDF */
+        .print-header { display: none; text-align: center; margin-bottom: 8px; border-bottom: 2px solid #0f172a; padding-bottom: 5px; }
+        .print-header h3 { margin: 0; font-size: 14px; font-weight: 700; text-transform: uppercase; color: #0f172a; letter-spacing: 0.4px; }
+        .print-header h4 { margin: 2px 0; font-size: 11px; font-weight: 700; color: #1e293b; letter-spacing: 0.2px; }
+        .print-header p { margin: 1px 0 0 0; font-size: 9px; color: #475569; font-weight: 600; }
+
+        .print-page-footer { display: none; }
 
         /* MAIN TABS */
         .main-tabs { display: flex; background: #e2e8f0; padding: 4px; gap: 4px; margin: 16px; border-radius: var(--radius-md); }
@@ -50,6 +57,194 @@
         .tab-btn.active { background: white; color: var(--brand-navy); box-shadow: var(--shadow-sm); }
 
         .app-body { padding: 0 16px 20px 16px; }
+
+        /* REKAP MINGGUAN SEBELUM RIWAYAT */
+        .weekly-tracker-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+        .weekly-tracker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .weekly-tracker-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--brand-navy);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .weekly-tracker-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            color: #334155;
+            white-space: nowrap;
+        }
+        .weekly-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .week-row-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 7px;
+            font-size: 11px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+        }
+        .week-row-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+        }
+        .week-row-card.is-done {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+        .week-row-card.is-done:hover {
+            background: #dcfce7;
+        }
+        .week-row-card.is-missing {
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+        .week-row-card.is-missing:hover {
+            background: #fee2e2;
+            box-shadow: 0 2px 4px rgba(220, 38, 38, 0.12);
+        }
+        .week-row-card.is-selected {
+            border: 2px solid var(--brand-blue) !important;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+        }
+        .week-label-main {
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .week-label-sub {
+            font-size: 9.5px;
+            color: #64748b;
+            margin-top: 1px;
+        }
+        .week-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .week-pill-done {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 9.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .week-btn-fill {
+            background: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 9.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .weekly-filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            font-size: 10px;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+        .btn-reset-week-filter {
+            background: #ffffff;
+            color: #1d4ed8;
+            border: 1px solid #93c5fd;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 9.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* BANNER MODE EDIT */
+        .edit-mode-banner {
+            display: none;
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+            border-left: 4px solid var(--brand-blue);
+            color: #1e3a8a;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .edit-mode-banner-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .edit-mode-sub {
+            margin-top: 5px;
+            font-size: 10px;
+            color: #1d4ed8;
+            font-weight: 500;
+        }
+        .btn-cancel-edit {
+            background: white;
+            color: #dc2626;
+            border: 1px solid #fca5a5;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .btn-edit-row {
+            background: #ffffff;
+            color: var(--brand-blue);
+            border: 1px solid #bfdbfe;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 10.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 1px 2px rgba(37,99,235,0.08);
+        }
+        .btn-edit-row:hover {
+            background: #dbeafe;
+        }
 
         /* SECTION STYLES */
         .section-header { font-size: 13px; font-weight: 700; color: var(--brand-navy); text-transform: uppercase; margin: 16px 0 10px 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--border-color); padding-bottom: 4px; }
@@ -64,17 +259,18 @@
         .field-row { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border-color); margin-bottom: 6px; }
         .field-label { font-size: 12px; font-weight: 600; color: var(--text-main); }
         select, input[type="text"], input[type="number"], input[type="date"], input[type="time"] { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 12px; font-family: inherit; background: white; }
-        select { max-width: 160px; font-weight: 600; color: var(--brand-navy); }
+        select { max-width: 175px; font-weight: 600; color: var(--brand-navy); }
 
         .field-row-group { background: #f8fafc; border: 1px solid var(--border-color); border-radius: 6px; margin-bottom: 8px; }
+        .field-row-group.is-editing-highlight { border-color: #60a5fa; background: #f0f9ff; }
         .field-row-group .field-row { border: none; margin-bottom: 0; background: transparent; }
         .input-catatan { width: calc(100% - 24px); margin: 0 12px 8px 12px; padding: 6px 10px; border: 1px solid var(--danger); border-radius: 4px; font-size: 11px; background: var(--danger-bg); font-family: inherit; }
         .filter-item { border-top: 1px dashed var(--border-color); }
 
-        /* UPLOAD FOTO MEWAH */
+        /* UPLOAD FOTO */
         .photo-upload-container { border: 2px dashed #cbd5e1; border-radius: var(--radius-md); padding: 16px; text-align: center; background: #f8fafc; transition: all 0.3s ease; margin-top: 10px; }
         .photo-upload-container:hover { border-color: var(--brand-blue); background: #eff6ff; }
-        .photo-upload-title { font-size: 12px; font-weight: 700; color: var(--brand-navy); margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 6px;}
+        .photo-upload-title { font-size: 12px; font-weight: 700; color: var(--brand-navy); margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; }
         .photo-buttons-wrapper { display: flex; gap: 10px; }
         .btn-mewah { flex: 1; padding: 12px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
         .btn-mewah.kamera { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; }
@@ -88,7 +284,9 @@
         /* BUTTONS */
         .btn-submit { background: #0284c7; color: white; border: none; width: 100%; padding: 14px; border-radius: var(--radius-md); font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: var(--shadow-sm); }
         .btn-submit:hover { background: #0369a1; }
-        .btn-pdf { background: #dc2626; color: white; border: none; width: 100%; padding: 12px; border-radius: var(--radius-md); font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .btn-submit.editing { background: var(--brand-green); }
+        .btn-submit.editing:hover { background: #047857; }
+        .btn-pdf { background: #dc2626; color: white; border: none; width: 100%; padding: 12px; border-radius: var(--radius-md); font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; }
 
         /* PART REPLACEMENT CARDS */
         .part-card { background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
@@ -101,43 +299,523 @@
         /* HISTORY & PENDING BOX */
         .pending-alert-box { background: var(--warning-bg); border-left: 4px solid var(--warning); padding: 12px; border-radius: var(--radius-md); margin-bottom: 16px; }
         .pending-item { background: white; padding: 10px; border-radius: 6px; margin-top: 6px; border: 1px solid #fde68a; font-size: 12px; }
-        .btn-resolve { background: var(--brand-green); color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; cursor: pointer; margin-top: 4px; }
-        .btn-bypass { background: var(--warning); color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; cursor: pointer; margin-top: 4px; margin-right: 4px; }
+        .pending-trouble-text { color: var(--danger-dark); background: var(--danger-bg); border: 1px solid #fecaca; padding: 5px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; margin-top: 4px; display: block; text-align: left; }
+        .btn-resolve { background: var(--brand-green); color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+        .btn-bypass { background: var(--warning); color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; cursor: pointer; margin-top: 6px; margin-right: 4px; }
+
+        /* DETAIL CHECKLIST RAPI: JUDUL RATA KIRI, HASIL RATA KANAN */
+        .log-group-box {
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background: #f8fafc;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+        .log-group-title {
+            background: #e2e8f0;
+            color: #0f172a;
+            font-size: 9.5px;
+            font-weight: 700;
+            padding: 3px 7px;
+            letter-spacing: 0.2px;
+            text-align: left;
+        }
+        .log-subgroup-title {
+            background: #f1f5f9;
+            color: #1e293b;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2.5px 7px;
+            border-top: 1px solid #e2e8f0;
+            text-align: left;
+        }
+        .log-item-row {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            padding: 3px 7px;
+            border-top: 1px dashed #e2e8f0;
+            font-size: 9.5px;
+            line-height: 1.3;
+            background: #ffffff;
+        }
+        .log-item-row-line {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+        .log-item-label {
+            display: table-cell;
+            width: 46%;
+            color: #334155;
+            font-weight: 500;
+            text-align: left;
+            vertical-align: top;
+            padding-right: 6px;
+        }
+        .log-item-val-normal {
+            display: table-cell;
+            width: 54%;
+            color: #0f766e;
+            font-weight: 600;
+            text-align: right;
+            vertical-align: top;
+        }
+
+        /* Status Nyala (Alarm Lifetime) -> Fungsi Normal, Info Jadwal Part */
+        .log-item-row.is-lifetime-info {
+            background: var(--info-bg);
+            border-top-color: var(--info-border);
+        }
+        .log-item-val-lifetime {
+            display: table-cell;
+            width: 54%;
+            color: var(--info-dark);
+            font-weight: 700;
+            text-align: right;
+            vertical-align: top;
+        }
+        .log-badge-lifetime {
+            display: inline-block;
+            background: #dbeafe;
+            border: 1px solid #93c5fd;
+            color: var(--info-dark);
+            padding: 1px 6px;
+            border-radius: 3px;
+        }
+
+        /* Status Bermasalah Aktif (Merah) */
+        .log-item-row.is-trouble {
+            background: var(--danger-bg);
+            border-top-color: #fecaca;
+            text-align: left;
+        }
+        .log-item-label-red {
+            display: table-cell;
+            width: 44%;
+            color: var(--danger-dark);
+            font-weight: 700;
+            text-align: left;
+            vertical-align: top;
+            padding-right: 6px;
+        }
+        .log-item-val-red {
+            display: table-cell;
+            width: 56%;
+            color: var(--danger-dark);
+            font-weight: 700;
+            text-align: right;
+            vertical-align: top;
+        }
+        .log-badge-red {
+            display: inline-block;
+            background: #fee2e2;
+            padding: 1px 6px;
+            border-radius: 3px;
+        }
+
+        /* Status Sudah Diakali -> Normal tapi Perlu Pengawasan (Amber/Kuning) */
+        .log-item-row.is-monitored {
+            background: var(--warning-bg);
+            border-top-color: #fde68a;
+            text-align: left;
+        }
+        .log-item-label-monitor {
+            display: table-cell;
+            width: 44%;
+            color: var(--warning-dark);
+            font-weight: 700;
+            text-align: left;
+            vertical-align: top;
+            padding-right: 6px;
+        }
+        .log-item-val-monitor {
+            display: table-cell;
+            width: 56%;
+            color: var(--warning-dark);
+            font-weight: 700;
+            text-align: right;
+            vertical-align: top;
+        }
+        .log-badge-monitor {
+            display: inline-block;
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            padding: 1px 6px;
+            border-radius: 3px;
+        }
+        .log-monitor-note {
+            font-size: 8.5px;
+            color: var(--warning-dark);
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-top: 2px;
+            font-weight: 600;
+            text-align: left;
+        }
+        .log-resolved-note {
+            font-size: 8.5px;
+            color: var(--brand-green);
+            background: var(--brand-light);
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-top: 2px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        /* KOLOM CATATAN ELEGAN (LAYAR & CETAK PDF) */
+        .report-notes-box {
+            margin-top: 5px;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #0284c7;
+            border-radius: 5px;
+            background: #f8fafc;
+            padding: 6px 8px;
+            text-align: left;
+        }
+        .report-notes-box.is-smooth {
+            border-left-color: var(--brand-green);
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+        .report-notes-box.is-notice {
+            border-left-color: var(--brand-blue);
+            background: #eff6ff;
+            border-color: #bfdbfe;
+        }
+        .report-notes-box.is-alert {
+            border-left-color: var(--warning);
+            background: #fffbeb;
+            border-color: #fde68a;
+        }
+        .report-notes-title {
+            font-size: 9px;
+            font-weight: 700;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .report-notes-list {
+            margin: 0;
+            padding-left: 15px;
+            font-size: 9.5px;
+            color: #1e293b;
+            line-height: 1.35;
+        }
+        .report-notes-list li {
+            margin-bottom: 1.5px;
+        }
+        .report-notes-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* KARTU RIWAYAT VERTIKAL ELEGAN DI LAYAR */
+        .screen-history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .screen-history-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            padding: 12px;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+        }
+        .screen-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #f8fafc, #eef2f6);
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+        }
+        .screen-card-meta {
+            font-size: 11px;
+            color: #0f172a;
+        }
+        .screen-card-time {
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--brand-navy);
+        }
+        .screen-card-tech {
+            color: var(--brand-blue);
+            font-weight: 600;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+        .screen-photo-box {
+            margin-top: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            background: #f8fafc;
+            padding: 8px;
+            text-align: center;
+        }
+        .screen-photo-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 6px;
+            text-align: left;
+        }
 
         /* TABLE UI */
         .table-responsive { overflow-x: auto; margin-top: 10px; }
         table.styled-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-        table.styled-table th, table.styled-table td { padding: 8px; border: 1px solid var(--border-color); text-align: left; vertical-align: top; }
+        table.styled-table th, table.styled-table td { padding: 7px 8px; border: 1px solid var(--border-color); text-align: left; vertical-align: top; }
         table.styled-table th { background: #f8fafc; font-weight: 700; text-align: center; }
-        table.styled-table td { text-align: center; }
-        table.styled-table td:first-child { text-align: left; }
+        table.styled-table td.detail-cell { text-align: left; }
+        table.styled-table td.photo-cell { text-align: center; vertical-align: middle; }
+
+        /* LAYOUT CETAK: 1 KERTAS = 2 LAPORAN SEIMBANG & ELEGAN */
+        .print-pair-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+            min-height: 256mm;
+        }
+        .print-report-slot {
+            flex: 1 1 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            padding: 6px 8px;
+            background: #ffffff;
+        }
+        .print-slot-empty {
+            flex: 1 1 0;
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 8.5px;
+            font-style: italic;
+        }
+        .print-meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 3.5px 7px;
+            margin-bottom: 4px;
+            font-size: 8.2px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .print-slot-body-grid {
+            display: flex;
+            gap: 7px;
+            align-items: stretch;
+            flex: 1 1 auto;
+        }
+        .print-slot-left {
+            flex: 1.55 1 0;
+            min-width: 0;
+        }
+        .print-slot-right {
+            flex: 0.85 1 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 5px;
+        }
+        .print-photo-section {
+            flex: 1 1 auto;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background: #f8fafc;
+            padding: 5px 6px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .print-photo-label {
+            font-size: 7.5px;
+            font-weight: 700;
+            color: #334155;
+            text-align: left;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.25px;
+        }
+        .print-photo-img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            max-height: 122px;
+            object-fit: contain;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+
+        /* Visibilitas khusus layar vs cetak PDF */
+        .print-only-table { display: none; }
+        .screen-only-table { display: block; }
 
         /* DROPDOWN MATRIX TAHUN */
         .matrix-select { padding: 4px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 11px; font-weight: 700; color: var(--brand-navy); background: white; cursor: pointer; text-align: center; }
 
         /* OVERLAY LOADING & MODAL */
         #loadingOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.85); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; font-weight: bold; color: var(--brand-navy); }
-        .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; }
-        .modal-content { max-width: 90%; max-height: 80%; border-radius: 8px; }
+        .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.82); align-items: center; justify-content: center; padding: 16px; }
+        .modal-content { max-width: 90%; max-height: 85vh; border-radius: 8px; object-fit: contain; }
+
+        @page { size: A4 portrait; margin: 7mm 8mm 12mm 8mm; }
 
         @media print {
-            body { background: white; padding: 0; }
+            body { background: white; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .no-print { display: none !important; }
-            .app-container { max-width: 100%; border: none; box-shadow: none; }
-            .print-header { display: block !important; }
-            table.styled-table th, table.styled-table td { font-size: 10px !important; padding: 6px !important; }
-            .table-responsive { overflow: visible !important; }
+            .screen-only-table { display: none !important; }
+            .print-only-table { display: block !important; }
+
+            .app-container { max-width: 100%; border: none; box-shadow: none; overflow: visible !important; }
+            .app-body { padding: 0; }
+            .print-header { display: block !important; margin-bottom: 5px !important; padding-bottom: 4px !important; page-break-after: avoid; break-after: avoid; }
+            .print-header h3 { font-size: 13px !important; }
+            .print-header h4 { font-size: 10.5px !important; }
+            .print-header p { font-size: 8.8px !important; }
+            .section-header { display: none !important; }
+
+            .print-page-footer {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                border-top: 1px solid #cbd5e1;
+                padding-top: 3px;
+                font-size: 8px;
+                color: #475569;
+                background: #ffffff;
+            }
+
+            .print-only-table table.styled-table {
+                border: none !important;
+                page-break-before: avoid;
+                break-before: avoid;
+            }
+            .print-only-table table.styled-table thead { display: none !important; }
+            .print-only-table table.styled-table td {
+                border: none !important;
+                padding: 0 !important;
+            }
+
+            /* 1 kertas = tepat 2 laporan penuh */
+            .print-only-table tbody tr {
+                display: block !important;
+                width: 100% !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                page-break-after: always !important;
+                break-after: page !important;
+            }
+            .print-only-table tbody tr:last-child {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
+            .print-only-table tbody tr td {
+                display: block !important;
+                width: 100% !important;
+            }
+
+            .print-pair-page {
+                min-height: 254mm !important;
+                gap: 7px !important;
+            }
+            .print-report-slot {
+                padding: 5px 7px !important;
+            }
+            .print-meta-bar {
+                padding: 3px 6px !important;
+                margin-bottom: 3px !important;
+                font-size: 7.8px !important;
+            }
+            .log-group-box { margin-top: 1.5px !important; border-radius: 3.5px !important; }
+            .log-group-title { font-size: 7px !important; padding: 1.5px 5px !important; }
+            .log-subgroup-title { font-size: 6.7px !important; padding: 1px 5px !important; }
+            .log-item-row {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                padding: 0.9px 5px !important;
+                font-size: 6.8px !important;
+                line-height: 1.15 !important;
+            }
+            .log-monitor-note, .log-resolved-note {
+                font-size: 6.5px !important;
+                padding: 1px 4px !important;
+                margin-top: 1px !important;
+            }
+            .report-notes-box {
+                margin-top: 0 !important;
+                padding: 5px 6px !important;
+                border-radius: 4px !important;
+            }
+            .report-notes-title {
+                font-size: 7.2px !important;
+                margin-bottom: 2px !important;
+            }
+            .report-notes-list {
+                font-size: 7px !important;
+                line-height: 1.25 !important;
+                padding-left: 12px !important;
+            }
+            .print-photo-section {
+                margin-top: 0 !important;
+                padding: 4px 6px !important;
+            }
+            .print-photo-label {
+                font-size: 7px !important;
+                margin-bottom: 2px !important;
+            }
+            .print-photo-img {
+                max-height: 112px !important;
+            }
+
+            table.styled-table th, table.styled-table td { font-size: 7.5px !important; }
+            .table-responsive { overflow: visible !important; margin-top: 0 !important; }
             .cell-log { margin-bottom: 4px !important; border-bottom: 1px solid #e2e8f0 !important; }
-            
-            /* Trik agar Select Option jadi teks biasa saat di Print PDF */
-            .matrix-select { 
-                border: none !important; 
-                background: transparent !important; 
-                -webkit-appearance: none !important; 
-                -moz-appearance: none !important; 
-                appearance: none !important; 
-                padding: 0 !important; 
-                font-size: 11px !important; 
+            .log-item-row.is-trouble { color: #b91c1c !important; background: #fef2f2 !important; }
+            .log-item-row.is-monitored { color: #92400e !important; background: #fffbeb !important; }
+            .log-item-row.is-lifetime-info { color: #1d4ed8 !important; background: #eff6ff !important; }
+
+            .matrix-select {
+                border: none !important;
+                background: transparent !important;
+                -webkit-appearance: none !important;
+                -moz-appearance: none !important;
+                appearance: none !important;
+                padding: 0 !important;
+                font-size: 11px !important;
                 color: var(--brand-navy) !important;
                 font-weight: 800 !important;
             }
@@ -161,7 +839,6 @@
                 <p>RS HERMINA SOLO</p>
             </div>
         </div>
-        <!-- STATUS BADGE DINAMIS -->
         <div class="status-badge-server" id="serverStatusBadge">⏳ Menghubungkan ke Server...</div>
     </div>
 
@@ -171,17 +848,25 @@
     </div>
 
     <div class="app-body">
-        
+
         <!-- ==================== TAB 1: FORM LAPORAN MINGGUAN ==================== -->
         <div id="weeklyTabContent">
-            
+
             <div id="weeklyStatusBox" class="no-print" style="padding: 12px; border-radius: 8px; margin-bottom: 16px; background: #f8fafc; border: 1px solid #e2e8f0; display:flex; align-items:center; gap:10px;">
                 <div style="font-size:20px;">⏳</div>
-                <div style="font-size:11px; font-weight:600; color:var(--text-muted);">Memuat status pengecekan minggu ini...</div>
+                <div style="font-size:11px; font-weight:600; color:var(--text-muted);">Memuat pengecekan terakhir...</div>
+            </div>
+
+            <div id="editModeBanner" class="edit-mode-banner no-print">
+                <div class="edit-mode-banner-top">
+                    <span>✏️ <b>Mode Edit Riwayat Aktif:</b> <span id="editTargetInfo">-</span></span>
+                    <button type="button" class="btn-cancel-edit" onclick="cancelEditMode()">✖ Batal Edit</button>
+                </div>
+                <div id="editSummaryHint" class="edit-mode-sub"></div>
             </div>
 
             <form id="weeklyForm" class="no-print">
-                <div class="section-header">📅 Waktu & Teknisi</div>
+                <div class="section-header" id="waktuTeknisiSection">📅 Waktu & Teknisi</div>
                 <div style="display: flex; gap: 8px; margin-bottom: 8px;">
                     <div style="flex:1;">
                         <label style="font-size:10px; font-weight:700;">TANGGAL PENGECEKAN</label>
@@ -212,12 +897,12 @@
                 <div class="field-row-group" style="padding-top:8px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 12px;">
                         <span class="field-label">4. Media Filter</span>
-                        <label style="font-size:11px; font-weight:700; color:var(--brand-green); display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="checkbox" onchange="setSemuaFilterNormal(this)"> ✔ Semua Bersih</label>
+                        <label style="font-size:11px; font-weight:700; color:var(--brand-green); display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="checkbox" id="chkSemuaFilter" onchange="setSemuaFilterNormal(this)"> ✔ Semua Bersih</label>
                     </div>
-                    <div class="filter-item"><div class="field-row"><span class="field-label" style="font-weight:500;">- Multimedia</span><select id="filter_multi" class="select-filter" onchange="toggleCatatan(this, 'catatan_multi')"><option value="Bersih (Normal)">Bersih (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_multi" class="input-catatan" style="display:none;"></div>
-                    <div class="filter-item"><div class="field-row"><span class="field-label" style="font-weight:500;">- Softener</span><select id="filter_softener" class="select-filter" onchange="toggleCatatan(this, 'catatan_softener')"><option value="Bersih (Normal)">Bersih (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_softener" class="input-catatan" style="display:none;"></div>
-                    <div class="filter-item"><div class="field-row"><span class="field-label" style="font-weight:500;">- Carbon 1</span><select id="filter_carbon1" class="select-filter" onchange="toggleCatatan(this, 'catatan_carbon1')"><option value="Bersih (Normal)">Bersih (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_carbon1" class="input-catatan" style="display:none;"></div>
-                    <div class="filter-item"><div class="field-row"><span class="field-label" style="font-weight:500;">- Carbon 2</span><select id="filter_carbon2" class="select-filter" onchange="toggleCatatan(this, 'catatan_carbon2')"><option value="Bersih (Normal)">Bersih (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_carbon2" class="input-catatan" style="display:none;"></div>
+                    <div class="filter-item"><div class="field-row"><span class="field-label" style="font-weight:500;">- Multimedia</span><select id="filter_multi" class="select-filter" onchange="toggleCatatan(this, 'catatan_multi')"><option value="Bersih (Normal)">Bersih (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_multi" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;"></div>
+                    <div class="filter-item"><div class="field-row"><span class="field-label" style="font-weight:500;">- Softener</span><select id="filter_softener" class="select-filter" onchange="toggleCatatan(this, 'catatan_softener')"><option value="Bersih (Normal)">Bersih (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_softener" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;"></div>
+                    <div class="filter-item"><div class="field-row"><span class="field-label" style="font-weight:500;">- Carbon 1</span><select id="filter_carbon1" class="select-filter" onchange="toggleCatatan(this, 'catatan_carbon1')"><option value="Bersih (Normal)">Bersih (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_carbon1" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;"></div>
+                    <div class="filter-item"><div class="field-row"><span class="field-label" style="font-weight:500;">- Carbon 2</span><select id="filter_carbon2" class="select-filter" onchange="toggleCatatan(this, 'catatan_carbon2')"><option value="Bersih (Normal)">Bersih (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_carbon2" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;"></div>
                 </div>
                 <div class="field-row-group">
                     <div class="field-row"><span class="field-label">5. Pengisian Garam</span><select id="air_garam" onchange="toggleGaram(this)"><option value="Tidak">Tidak</option><option value="Isi">Isi</option></select></div>
@@ -226,96 +911,95 @@
 
                 <div class="section-header">🚰 2. Air Baku Filter</div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">1. Tangki Penampung</span><select id="baku_tangki" onchange="toggleCatatan(this, 'catatan_baku_tangki')"><option value="Penuh (Normal)">Penuh (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_baku_tangki" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">1. Tangki Penampung</span><select id="baku_tangki" onchange="toggleCatatan(this, 'catatan_baku_tangki')"><option value="Penuh (Normal)">Penuh (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_baku_tangki" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">2. Pompa Distribusi</span><select id="baku_pompa" onchange="toggleCatatan(this, 'catatan_baku_pompa')"><option value="Auto">Auto</option><option value="Manual">Manual</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_baku_pompa" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">2. Pompa Distribusi</span><select id="baku_pompa" onchange="toggleCatatan(this, 'catatan_baku_pompa')"><option value="Auto">Auto</option><option value="Manual">Manual</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_baku_pompa" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">3. Selenoid & Sensor Apung</span><select id="baku_selenoid" onchange="toggleCatatan(this, 'catatan_baku_selenoid')"><option value="Berfungsi (Normal)">Berfungsi (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_baku_selenoid" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">3. Selenoid & Sensor Apung</span><select id="baku_selenoid" onchange="toggleCatatan(this, 'catatan_baku_selenoid')"><option value="Berfungsi (Normal)">Berfungsi (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_baku_selenoid" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
 
                 <div class="section-header">🏭 3. Mesin Produksi RO</div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">1. Panel</span><select id="prod_panel" onchange="toggleCatatan(this, 'catatan_prod_panel')"><option value="Auto">Auto</option><option value="Manual">Manual</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_prod_panel" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">1. Panel</span><select id="prod_panel" onchange="toggleCatatan(this, 'catatan_prod_panel')"><option value="Auto">Auto</option><option value="Manual">Manual</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_prod_panel" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">2. Pompa Produksi</span><select id="prod_pompa" onchange="toggleCatatan(this, 'catatan_prod_pompa')"><option value="Berfungsi (Normal)">Berfungsi (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_prod_pompa" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">2. Pompa Produksi</span><select id="prod_pompa" onchange="toggleCatatan(this, 'catatan_prod_pompa')"><option value="Berfungsi (Normal)">Berfungsi (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_prod_pompa" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">3. Filter Carbon</span><select id="prod_carbon" onchange="toggleCatatan(this, 'catatan_prod_carbon')"><option value="Berfungsi (Normal)">Berfungsi (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_prod_carbon" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">3. Filter Carbon</span><select id="prod_carbon" onchange="toggleCatatan(this, 'catatan_prod_carbon')"><option value="Berfungsi (Normal)">Berfungsi (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_prod_carbon" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">4. Filter Cartridge 20"</span><select id="prod_cartridge" onchange="toggleCatatan(this, 'catatan_prod_cartridge')"><option value="Bersih">Bersih</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_prod_cartridge" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">4. Filter Cartridge 20"</span><select id="prod_cartridge" onchange="toggleCatatan(this, 'catatan_prod_cartridge')"><option value="Bersih">Bersih</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_prod_cartridge" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
 
                 <div class="section-header">🧪 4. Hasil Produksi RO</div>
                 <div class="sub-section-header bg-hd-reguler">A. HD REGULER</div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">1. Tangki Produksi</span><select id="hd_reg_tangki" onchange="toggleCatatan(this, 'catatan_hd_reg_tangki')"><option value="Penuh (Normal)">Penuh (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_reg_tangki" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">1. Tangki Produksi</span><select id="hd_reg_tangki" onchange="toggleCatatan(this, 'catatan_hd_reg_tangki')"><option value="Penuh (Normal)">Penuh (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_reg_tangki" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">2. Selenoid & Sensor Apung</span><select id="hd_reg_selenoid" onchange="toggleCatatan(this, 'catatan_hd_reg_selenoid')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_reg_selenoid" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">2. Selenoid & Sensor Apung</span><select id="hd_reg_selenoid" onchange="toggleCatatan(this, 'catatan_hd_reg_selenoid')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_reg_selenoid" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">3. Pompa Distribusi</span><select id="hd_reg_pompa" onchange="toggleCatatan(this, 'catatan_hd_reg_pompa')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_reg_pompa" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">3. Pompa Distribusi</span><select id="hd_reg_pompa" onchange="toggleCatatan(this, 'catatan_hd_reg_pompa')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_reg_pompa" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">4. Sinar UV</span><select id="hd_reg_uv" onchange="toggleCatatan(this, 'catatan_hd_reg_uv')"><option value="Nyala (Normal)">Nyala (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_reg_uv" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">4. Sinar UV</span><select id="hd_reg_uv" onchange="toggleCatatan(this, 'catatan_hd_reg_uv')"><option value="Nyala (Normal)">Nyala (Normal)</option><option value="Nyala (Alarm Lifetime)">Nyala (Alarm Lifetime)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_reg_uv" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">5. Filter Bakterial (0,22")</span><select id="hd_reg_filter" onchange="toggleCatatan(this, 'catatan_hd_reg_filter')"><option value="Baik (Bersih)">Baik (Bersih)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_reg_filter" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">5. Filter Bakterial (0,22")</span><select id="hd_reg_filter" onchange="toggleCatatan(this, 'catatan_hd_reg_filter')"><option value="Baik (Bersih)">Baik (Bersih)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_reg_filter" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
 
                 <div class="sub-section-header bg-hd-isolasi">B. HD ISOLASI</div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">1. Tangki Produksi</span><select id="hd_iso_tangki" onchange="toggleCatatan(this, 'catatan_hd_iso_tangki')"><option value="Penuh (Normal)">Penuh (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_iso_tangki" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">1. Tangki Produksi</span><select id="hd_iso_tangki" onchange="toggleCatatan(this, 'catatan_hd_iso_tangki')"><option value="Penuh (Normal)">Penuh (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_iso_tangki" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">2. Selenoid & Sensor Apung</span><select id="hd_iso_selenoid" onchange="toggleCatatan(this, 'catatan_hd_iso_selenoid')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_iso_selenoid" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">2. Selenoid & Sensor Apung</span><select id="hd_iso_selenoid" onchange="toggleCatatan(this, 'catatan_hd_iso_selenoid')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_iso_selenoid" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">3. Pompa Distribusi</span><select id="hd_iso_pompa" onchange="toggleCatatan(this, 'catatan_hd_iso_pompa')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_iso_pompa" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">3. Pompa Distribusi</span><select id="hd_iso_pompa" onchange="toggleCatatan(this, 'catatan_hd_iso_pompa')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_iso_pompa" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">4. Sinar UV</span><select id="hd_iso_uv" onchange="toggleCatatan(this, 'catatan_hd_iso_uv')"><option value="Nyala (Normal)">Nyala (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_iso_uv" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">4. Sinar UV</span><select id="hd_iso_uv" onchange="toggleCatatan(this, 'catatan_hd_iso_uv')"><option value="Nyala (Normal)">Nyala (Normal)</option><option value="Nyala (Alarm Lifetime)">Nyala (Alarm Lifetime)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_iso_uv" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">5. Filter Bakterial (0,22")</span><select id="hd_iso_filter" onchange="toggleCatatan(this, 'catatan_hd_iso_filter')"><option value="Baik (Bersih)">Baik (Bersih)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_iso_filter" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">5. Filter Bakterial (0,22")</span><select id="hd_iso_filter" onchange="toggleCatatan(this, 'catatan_hd_iso_filter')"><option value="Baik (Bersih)">Baik (Bersih)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_iso_filter" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
 
                 <div class="sub-section-header bg-hd-icu">C. HD ICU</div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">1. Tangki Produksi</span><select id="hd_icu_tangki" onchange="toggleCatatan(this, 'catatan_hd_icu_tangki')"><option value="Penuh (Normal)">Penuh (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_icu_tangki" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">1. Tangki Produksi</span><select id="hd_icu_tangki" onchange="toggleCatatan(this, 'catatan_hd_icu_tangki')"><option value="Penuh (Normal)">Penuh (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_icu_tangki" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">2. Selenoid & Sensor Apung</span><select id="hd_icu_selenoid" onchange="toggleCatatan(this, 'catatan_hd_icu_selenoid')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_icu_selenoid" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">2. Selenoid & Sensor Apung</span><select id="hd_icu_selenoid" onchange="toggleCatatan(this, 'catatan_hd_icu_selenoid')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_icu_selenoid" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">3. Pompa Distribusi</span><select id="hd_icu_pompa" onchange="toggleCatatan(this, 'catatan_hd_icu_pompa')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_icu_pompa" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">3. Pompa Distribusi</span><select id="hd_icu_pompa" onchange="toggleCatatan(this, 'catatan_hd_icu_pompa')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_icu_pompa" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">4. Sinar UV</span><select id="hd_icu_uv" onchange="toggleCatatan(this, 'catatan_hd_icu_uv')"><option value="Nyala (Normal)">Nyala (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_icu_uv" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">4. Sinar UV</span><select id="hd_icu_uv" onchange="toggleCatatan(this, 'catatan_hd_icu_uv')"><option value="Nyala (Normal)">Nyala (Normal)</option><option value="Nyala (Alarm Lifetime)">Nyala (Alarm Lifetime)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_icu_uv" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">5. Filter Bakterial (0,22")</span><select id="hd_icu_filter" onchange="toggleCatatan(this, 'catatan_hd_icu_filter')"><option value="Baik (Bersih)">Baik (Bersih)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_icu_filter" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">5. Filter Bakterial (0,22")</span><select id="hd_icu_filter" onchange="toggleCatatan(this, 'catatan_hd_icu_filter')"><option value="Baik (Bersih)">Baik (Bersih)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_hd_icu_filter" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
 
                 <div class="sub-section-header bg-cssu">D. LAB & CSSU</div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">1. Tangki Produksi</span><select id="lab_cssu_tangki" onchange="toggleCatatan(this, 'catatan_lab_cssu_tangki')"><option value="Penuh (Normal)">Penuh (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_lab_cssu_tangki" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">1. Tangki Produksi</span><select id="lab_cssu_tangki" onchange="toggleCatatan(this, 'catatan_lab_cssu_tangki')"><option value="Penuh (Normal)">Penuh (Normal)</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_lab_cssu_tangki" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">2. Selenoid & Sensor Apung</span><select id="lab_cssu_selenoid" onchange="toggleCatatan(this, 'catatan_lab_cssu_selenoid')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_lab_cssu_selenoid" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">2. Selenoid & Sensor Apung</span><select id="lab_cssu_selenoid" onchange="toggleCatatan(this, 'catatan_lab_cssu_selenoid')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_lab_cssu_selenoid" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
                 <div class="field-row-group">
-                    <div class="field-row"><span class="field-label">3. Pompa Distribusi</span><select id="lab_cssu_pompa" onchange="toggleCatatan(this, 'catatan_lab_cssu_pompa')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_lab_cssu_pompa" class="input-catatan" style="display:none;">
+                    <div class="field-row"><span class="field-label">3. Pompa Distribusi</span><select id="lab_cssu_pompa" onchange="toggleCatatan(this, 'catatan_lab_cssu_pompa')"><option value="Berfungsi Normal">Berfungsi Normal</option><option value="Bermasalah">Bermasalah</option></select></div><input type="text" id="catatan_lab_cssu_pompa" class="input-catatan" placeholder="Tulis rincian masalah..." style="display:none;">
                 </div>
 
                 <div class="section-header">📝 Catatan Tambahan & Foto Bukti</div>
-                <textarea id="catatanTambahan" style="width:100%; height:60px; border-radius:6px; border:1px solid var(--border-color); padding:8px; font-size:12px; margin-bottom:8px;" placeholder="Catatan perbaikan / operasional lainnya..."></textarea>
+                <textarea id="catatanTambahan" style="width:100%; height:60px; border-radius:6px; border:1px solid var(--border-color); padding:8px; font-size:12px; margin-bottom:8px; font-family:inherit;" placeholder="Catatan perbaikan / operasional lainnya..."></textarea>
 
-                <!-- UI UNGGAH FOTO MEWAH -->
                 <div class="photo-upload-container">
                     <div class="photo-upload-title">📷 Lampirkan Bukti Foto (Opsional)</div>
                     <div class="photo-buttons-wrapper">
@@ -324,7 +1008,7 @@
                             <span class="btn-icon">📸</span>
                             <span>Buka Kamera</span>
                         </button>
-                        
+
                         <input type="file" id="galeriInput" accept="image/*" style="display:none;" onchange="handleImage(this)">
                         <button type="button" class="btn-mewah galeri" onclick="document.getElementById('galeriInput').click()">
                             <span class="btn-icon">🖼️</span>
@@ -334,11 +1018,10 @@
                     <div id="unifiedFileInfo" class="file-status-badge">Belum ada foto yang dipilih</div>
                 </div>
 
-                <button type="submit" class="btn-submit">🚀 Kirim Laporan Mingguan</button>
+                <button type="submit" id="submitWeeklyBtn" class="btn-submit">🚀 Kirim Laporan Mingguan</button>
             </form>
 
             <div style="margin-top: 24px;">
-                <!-- KOP SURAT CETAK PDF -->
                 <div class="print-header">
                     <h3>RS HERMINA SOLO</h3>
                     <h4>LAPORAN PENGECEKAN MESIN PRODUKSI AIR RO</h4>
@@ -347,23 +1030,35 @@
 
                 <div class="section-header">🕒 Database Riwayat Pengecekan</div>
                 <div class="no-print" style="display:flex; gap:8px; margin-bottom:10px;">
-                    <select id="filterBulan" onchange="renderWeeklyHistory()" style="flex:1;">
+                    <select id="filterBulan" onchange="onFilterPeriodChange()" style="flex:1;">
                         <option value="">Semua Bulan</option>
                         <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option>
                         <option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option>
-                        <option value="07">Juli</option><option value="08" selected>Agustus</option><option value="09">September</option>
-                        <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+                        <option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option>
+                        <option value="10">Oktober</option><option value="11">November</option><option value="12" selected>Desember</option>
                     </select>
-                    <select id="filterTahunA" id="filterTahun" onchange="renderWeeklyHistory()" style="width:100px;">
+                    <select id="filterTahun" onchange="onFilterPeriodChange()" style="width:100px;">
                         <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
                     </select>
                 </div>
+
+                <!-- Rekap Mingguan Sebelum Riwayat -->
+                <div id="weeklyBreakdownContainer" class="weekly-tracker-box no-print"></div>
+
+                <!-- Tombol Unduh PDF Mingguan di atas Riwayat Mingguan -->
                 <button class="btn-pdf no-print" onclick="window.print()">📑 Unduh PDF Mingguan</button>
 
-                <div class="table-responsive">
+                <!-- Riwayat Aplikasi Vertikal Elegan: Mengikuti Kartu Minggu yang Dipilih -->
+                <div class="screen-only-table">
+                    <div id="weeklyHistoryBodyScreen" class="screen-history-list">
+                        <div style="text-align:center; padding:16px; color:var(--text-muted); font-size:12px;">Memuat data riwayat...</div>
+                    </div>
+                </div>
+
+                <!-- Tabel Khusus Cetak PDF: 1 Kertas = 2 Laporan Penuh & Rapi (1 Bulan Penuh) -->
+                <div class="table-responsive print-only-table">
                     <table class="styled-table">
-                        <thead><tr><th style="width:25%;">Waktu & Petugas</th><th style="width:60%;">Status & Kendala</th><th style="width:15%;">Foto</th></tr></thead>
-                        <tbody id="weeklyHistoryBody"><tr><td colspan="3" style="text-align:center;">Memuat data riwayat...</td></tr></tbody>
+                        <tbody id="weeklyHistoryBodyPrint"><tr><td style="text-align:center;">Memuat data cetak...</td></tr></tbody>
                     </table>
                 </div>
             </div>
@@ -374,52 +1069,61 @@
             <div class="no-print">
                 <div class="section-header">📑 FORM PENGGANTIAN PART</div>
                 <p style="font-size:11px; color:var(--text-muted); margin-top:-6px;">Klik part di bawah untuk mencatat penggantian.</p>
-                
+
                 <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:12px; font-weight:700;">1. ISI MEDIA FILTER</span><span style="font-size:9px; background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">🕒 2 TAHUN</span></div><div id="partGroup1" style="margin-top:6px;"></div>
-                
+
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;"><span style="font-size:12px; font-weight:700;">2. FILTER CARTRIDGE PRODUKSI</span><span style="font-size:9px; background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">🕒 TRIWULAN</span></div><div id="partGroup2" style="margin-top:6px;"></div>
-                
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;"><span style="font-size:12px; font-weight:700;">3. FILTER BAKTERIAL ( 0,22")</span><span style="font-size:9px; background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">🕒 TRIWULAN</span></div><div id="partGroup3" style="margin-top:6px;"></div>
-                
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;"><span style="font-size:12px; font-weight:700;">3. FILTER BAKTERIAL (0,22")</span><span style="font-size:9px; background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">🕒 TRIWULAN</span></div><div id="partGroup3" style="margin-top:6px;"></div>
+
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;"><span style="font-size:12px; font-weight:700;">4. LAMPU SINAR UV</span><span style="font-size:9px; background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">🕒 ± 1 TAHUN</span></div><div id="partGroup4" style="margin-top:6px;"></div>
             </div>
 
             <div style="margin-top:24px;">
-                <!-- KOP SURAT PDF PENGGANTIAN PART -->
                 <div class="print-header">
                     <h3>RS HERMINA SOLO</h3>
                     <h4>JADWAL & MATRIKS PENGGANTIAN PART MESIN RO</h4>
                     <p id="printPartFilterText">Database Riwayat Pergantian Komponen per Periode</p>
                 </div>
-                
+
                 <div class="section-header">🕒 MATRIKS RIWAYAT PART</div>
 
                 <button class="btn-pdf no-print" onclick="window.print()" style="background:#d97706; margin-bottom: 12px;">📑 Unduh PDF Matriks Part</button>
-                
-                <!-- Kontainer untuk tabel matriks dinamis -->
+
                 <div id="partHistoryTableContainer" class="table-responsive">
                     <div style="text-align:center; padding: 20px;">Memuat Matriks Part...</div>
                 </div>
             </div>
         </div>
 
+        <div class="print-page-footer">
+            <span>Tim UPSRS • RS Hermina Solo — Pemantauan Mesin RO</span>
+            <span id="printFooterMeta">Dokumen Operasional Fasilitas</span>
+        </div>
+
     </div>
 </div>
 
-<!-- Modal Buka Foto -->
+<!-- Modal Buka Foto: Klik di mana saja untuk menutup, hanya tombol Unduh & Tutup -->
 <div id="photoModal" class="modal" onclick="closePhotoModal()">
-    <img class="modal-content" id="modalImage">
+    <div style="max-width: 94%; max-height: 92vh; display: flex; flex-direction: column; align-items: center; gap: 12px;" onclick="closePhotoModal()">
+        <img class="modal-content" id="modalImage" style="max-width: 100%; max-height: 78vh; margin: 0;">
+        <div style="display: flex; justify-content: center; gap: 10px;">
+            <button type="button" onclick="event.stopPropagation(); downloadCurrentModalPhoto();" style="padding: 9px 16px; border-radius: 7px; border: none; background: #00A859; color: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer;">⬇️ Unduh</button>
+            <button type="button" onclick="event.stopPropagation(); closePhotoModal();" style="padding: 9px 16px; border-radius: 7px; border: none; background: #334155; color: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer;">✖ Tutup</button>
+        </div>
+    </div>
 </div>
 
 <!-- ==================== MODAL PENGGANTIAN PART ==================== -->
 <div id="partModal" class="modal">
-    <div class="modal-content" style="background: white; padding: 20px; width: 400px; max-width: 90%; display: flex; flex-direction: column; gap: 10px;">
+    <div class="modal-content" style="background: white; padding: 20px; width: 400px; max-width: 95%; display: flex; flex-direction: column; gap: 10px;">
         <div class="section-header" style="margin-top: 0; margin-bottom: 5px;">🛠️ CATAT GANTI PART</div>
         <div id="partModalTitle" style="font-size:14px; font-weight:bold; color:var(--brand-blue); text-align:center; margin-bottom:10px;">Nama Part</div>
-        
+
         <form id="partForm" onsubmit="submitPartForm(event)">
             <input type="hidden" id="partNameInput">
-            
+
             <div style="display: flex; gap: 8px; margin-bottom: 10px;">
                 <div style="flex:1;">
                     <label style="font-size:10px; font-weight:700;">TANGGAL</label>
@@ -430,18 +1134,17 @@
                     <input type="time" id="partJam" style="width:100%;" required>
                 </div>
             </div>
-            
+
             <div class="form-group">
                 <label style="font-size:10px; font-weight:700;">NAMA TEKNISI *</label>
                 <input type="text" id="partTeknisi" placeholder="Masukkan nama..." style="width:100%;" required>
             </div>
-            
+
             <div class="form-group">
                 <label style="font-size:10px; font-weight:700;">KETERANGAN / MEREK *</label>
                 <textarea id="partCatatan" style="width:100%; height:60px; border-radius:6px; border:1px solid var(--border-color); padding:8px; font-size:12px; font-family: inherit;" placeholder="Catatan penggantian..." required></textarea>
             </div>
 
-            <!-- UI UNGGAH FOTO PART -->
             <div class="photo-upload-container">
                 <div class="photo-upload-title">📷 Lampirkan Bukti Foto Part (Wajib)</div>
                 <div class="photo-buttons-wrapper">
@@ -450,7 +1153,7 @@
                         <span class="btn-icon">📸</span>
                         <span>Kamera</span>
                     </button>
-                    
+
                     <input type="file" id="partGaleriInput" accept="image/*" style="display:none;" onchange="handlePartImage(this)">
                     <button type="button" class="btn-mewah galeri" onclick="document.getElementById('partGaleriInput').click()">
                         <span class="btn-icon">🖼️</span>
@@ -469,7 +1172,7 @@
 </div>
 
 <script>
-    const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbz6v9Wt5TFKP26HSD7ZYSTVez_0AVZaZ3t-k_soQqTfIHLLC6YZK7lt_ODwi_-C8bp_TA/exec";
+    const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwMxVOoT05-6uOBqpXrGiG41WKcblqeYNMNdrIffLse8sMJIl44oYFFW8TlhVMhJBFX/exec";
 
     const partsList = {
         group1: [{ id: "p1", name: "Multimedia", lifeDays: 730 }, { id: "p2", name: "Softener", lifeDays: 730 }, { id: "p3", name: "Carbon 1", lifeDays: 730 }, { id: "p4", name: "Carbon 2", lifeDays: 730 }],
@@ -480,13 +1183,14 @@
 
     let reportHistory = [];
     let currentPhotoBase64 = "";
-    let partPhotoBase64 = ""; 
+    let partPhotoBase64 = "";
     let pendingIssues = [];
+    let editingTarget = null;
+    let selectedWeekNo = null;
+    let activeModalSrc = "";
+    let activeModalFileId = "";
 
-    // ==========================================
-    // STATE UNTUK FILTER MATRIX TAHUN CUSTOM
-    // ==========================================
-    let currentYear = new Date().getFullYear();
+    const currentYear = new Date().getFullYear();
     let matrixYears = {
         tw: currentYear,
         y1_1: currentYear,
@@ -497,24 +1201,221 @@
         y2_3: currentYear + 4
     };
 
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function extractDriveFileId(url) {
+        const str = String(url || '').trim();
+        if (!str || str.startsWith('data:image/')) return '';
+        const m1 = str.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (m1 && m1[1]) return m1[1];
+        const m2 = str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (m2 && m2[1]) return m2[1];
+        return '';
+    }
+
+    function isLikelyValidPhoto(url) {
+        const str = String(url || '').trim();
+        if (!str || str === '-') return false;
+        if (str.startsWith('data:image/')) return str.length > 50;
+        return /^https?:\/\//i.test(str);
+    }
+
+    function handleImgErrorFallback(imgEl) {
+        if (!imgEl) return;
+        const step = parseInt(imgEl.getAttribute('data-fb-step') || '0', 10);
+        const fileId = imgEl.getAttribute('data-drive-id') || '';
+
+        if (fileId && step === 0) {
+            imgEl.setAttribute('data-fb-step', '1');
+            imgEl.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`;
+            return;
+        }
+        if (fileId && step === 1) {
+            imgEl.setAttribute('data-fb-step', '2');
+            imgEl.src = `https://drive.google.com/uc?export=view&id=${fileId}`;
+            return;
+        }
+
+        const fallbackSpan = document.createElement('span');
+        fallbackSpan.style.cssText = 'color:#94a3b8; font-size:9px;';
+        fallbackSpan.textContent = 'Tidak ada foto / gagal dimuat';
+        if (imgEl.parentNode) {
+            imgEl.parentNode.replaceChild(fallbackSpan, imgEl);
+        }
+    }
+
+    function renderScreenPhotoHtml(rawUrl) {
+        if (!isLikelyValidPhoto(rawUrl)) {
+            return `<div class="screen-photo-box">
+                <div class="screen-photo-label">📷 Bukti Foto Pengecekan</div>
+                <span style="color:#94a3b8; font-size:10.5px;">Tidak ada foto dilampirkan</span>
+            </div>`;
+        }
+        const safeUrl = String(rawUrl).trim();
+        const fileId = extractDriveFileId(safeUrl);
+        const escapedUrl = safeUrl.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        return `<div class="screen-photo-box">
+            <div class="screen-photo-label">📷 Bukti Foto Pengecekan (Klik untuk melihat / unduh)</div>
+            <img src="${escapedUrl}" data-orig-src="${escapedUrl}" data-drive-id="${escapeHtml(fileId)}" data-fb-step="0" onerror="handleImgErrorFallback(this)" style="width:100%; max-height:220px; object-fit:contain; border-radius:6px; cursor:pointer; background:#ffffff; border:1px solid #e2e8f0;" onclick="openPhotoModalFromEl(this)">
+        </div>`;
+    }
+
+    function renderThumbImgHtml(rawUrl, sizePx = 45, extraStyle = '') {
+        if (!isLikelyValidPhoto(rawUrl)) {
+            return '<span style="color:#94a3b8; font-size:10px;">-</span>';
+        }
+        const safeUrl = String(rawUrl).trim();
+        const fileId = extractDriveFileId(safeUrl);
+        const escapedUrl = safeUrl.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        return `<img src="${escapedUrl}" data-orig-src="${escapedUrl}" data-drive-id="${escapeHtml(fileId)}" data-fb-step="0" onerror="handleImgErrorFallback(this)" style="width:${sizePx}px; height:${sizePx}px; object-fit:cover; border-radius:4px; cursor:pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.2); ${extraStyle}" onclick="openPhotoModalFromEl(this)">`;
+    }
+
+    function renderPrintSlotPhotoHtml(rawUrl) {
+        if (!isLikelyValidPhoto(rawUrl)) {
+            return `<div class="print-photo-section">
+                <div class="print-photo-label">📷 Bukti Foto</div>
+                <div style="color:#94a3b8; font-size:7.5px; padding:12px 0;">Tidak ada foto dilampirkan</div>
+            </div>`;
+        }
+        const safeUrl = String(rawUrl).trim();
+        const fileId = extractDriveFileId(safeUrl);
+        return `<div class="print-photo-section">
+            <div class="print-photo-label">📷 Bukti Foto</div>
+            <img src="${safeUrl.replace(/"/g, '&quot;')}" data-drive-id="${escapeHtml(fileId)}" data-fb-step="0" onerror="handleImgErrorFallback(this)" class="print-photo-img" alt="Bukti Foto RO">
+        </div>`;
+    }
+
+    function openPhotoModalFromEl(thumbImgEl) {
+        if (!thumbImgEl) return;
+        const currentDisplayedSrc = thumbImgEl.currentSrc || thumbImgEl.src || "";
+        const origSrc = thumbImgEl.getAttribute("data-orig-src") || currentDisplayedSrc;
+        const fileId = thumbImgEl.getAttribute("data-drive-id") || extractDriveFileId(origSrc);
+        openPhotoModal(currentDisplayedSrc || origSrc, fileId, origSrc);
+    }
+
+    function openPhotoModal(src, fileId = '', origSrc = '') {
+        const modal = document.getElementById('photoModal');
+        const img = document.getElementById('modalImage');
+
+        const resolvedId = fileId || extractDriveFileId(src) || extractDriveFileId(origSrc);
+        activeModalFileId = resolvedId;
+
+        const candidates = [];
+        const addCandidate = (u) => {
+            const clean = String(u || '').trim();
+            if (clean && !candidates.includes(clean)) candidates.push(clean);
+        };
+
+        addCandidate(src);
+        addCandidate(origSrc);
+        if (resolvedId) {
+            addCandidate(`https://drive.google.com/thumbnail?id=${resolvedId}&sz=w1600`);
+            addCandidate(`https://drive.google.com/uc?export=view&id=${resolvedId}`);
+        }
+
+        activeModalSrc = candidates[0] || "";
+
+        let attemptIdx = 0;
+        img.onload = function() {
+            activeModalSrc = this.currentSrc || this.src || activeModalSrc;
+        };
+        img.onerror = function() {
+            attemptIdx++;
+            if (attemptIdx < candidates.length) {
+                activeModalSrc = candidates[attemptIdx];
+                this.src = candidates[attemptIdx];
+            } else {
+                alert('Gambar tidak dapat dimuat.');
+                closePhotoModal();
+            }
+        };
+
+        modal.style.display = 'flex';
+        if (candidates.length > 0) {
+            img.src = candidates[0];
+        } else {
+            alert('Gambar tidak dapat dimuat.');
+            closePhotoModal();
+        }
+    }
+
+    function closePhotoModal() {
+        document.getElementById('photoModal').style.display = 'none';
+        const img = document.getElementById('modalImage');
+        img.onload = null;
+        img.onerror = null;
+        img.src = '';
+        activeModalSrc = '';
+        activeModalFileId = '';
+    }
+
+    function downloadCurrentModalPhoto() {
+        const img = document.getElementById('modalImage');
+        const srcToDownload = (img && img.src) ? img.src : activeModalSrc;
+        if (!srcToDownload) return;
+
+        const fileName = `bukti-ro-${new Date().toISOString().slice(0, 10)}.jpg`;
+
+        if (srcToDownload.startsWith('data:image/')) {
+            const a = document.createElement('a');
+            a.href = srcToDownload;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            return;
+        }
+
+        const downloadUrl = activeModalFileId
+            ? `https://drive.google.com/uc?export=download&id=${activeModalFileId}`
+            : srcToDownload;
+
+        fetch(downloadUrl)
+            .then(res => {
+                if (!res.ok) throw new Error('Fetch failed');
+                return res.blob();
+            })
+            .then(blob => {
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+            })
+            .catch(() => {
+                window.open(downloadUrl, '_blank', 'noopener,noreferrer');
+            });
+    }
+
     function updateMatrixYear(key, value) {
-        matrixYears[key] = parseInt(value);
+        matrixYears[key] = parseInt(value, 10);
         renderPartHistory();
     }
 
     function generateYearOptions(selectedYear) {
         let opts = '';
-        for(let y = 2024; y <= 2035; y++) {
+        for (let y = 2024; y <= 2035; y++) {
             opts += `<option value="${y}" ${y === selectedYear ? 'selected' : ''}>${y}</option>`;
         }
         return opts;
     }
-    // ==========================================
 
     function setNow() {
         const now = new Date();
-        document.getElementById('tglCheck').value = now.toISOString().split('T')[0];
-        document.getElementById('jamCheck').value = now.toTimeString().slice(0,5);
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        document.getElementById('tglCheck').value = `${year}-${month}-${day}`;
+        document.getElementById('jamCheck').value = now.toTimeString().slice(0, 5);
     }
     setNow();
 
@@ -527,33 +1428,40 @@
 
     function toggleCatatan(selectObj, idCatatan) {
         const inputCatatan = document.getElementById(idCatatan);
-        if(selectObj.value === 'Bermasalah') {
+        const groupBox = selectObj.closest('.field-row-group');
+        if (!inputCatatan) return;
+        if (selectObj.value === 'Bermasalah') {
             inputCatatan.style.display = 'block';
-            inputCatatan.required = true; 
+            inputCatatan.required = true;
+            if (groupBox) groupBox.classList.add('is-editing-highlight');
         } else {
             inputCatatan.style.display = 'none';
-            inputCatatan.value = ''; 
+            inputCatatan.value = '';
             inputCatatan.required = false;
+            if (groupBox) groupBox.classList.remove('is-editing-highlight');
         }
     }
 
     function toggleGaram(selectObj) {
         const boxGaram = document.getElementById('catatan_garam_container');
         const inputGaram = document.getElementById('jumlah_garam');
-        if(selectObj.value === 'Isi') {
+        const groupBox = selectObj.closest('.field-row-group');
+        if (selectObj.value === 'Isi') {
             boxGaram.style.display = 'block';
             inputGaram.required = true;
+            if (groupBox) groupBox.classList.add('is-editing-highlight');
         } else {
             boxGaram.style.display = 'none';
             inputGaram.value = '';
             inputGaram.required = false;
+            if (groupBox) groupBox.classList.remove('is-editing-highlight');
         }
     }
 
     function setSemuaFilterNormal(checkbox) {
         const selects = document.querySelectorAll('.select-filter');
         selects.forEach(sel => {
-            if(checkbox.checked) {
+            if (checkbox.checked) {
                 sel.value = "Bersih (Normal)";
                 sel.disabled = true;
                 toggleCatatan(sel, 'catatan_' + sel.id.split('_')[1]);
@@ -563,13 +1471,7 @@
         });
     }
 
-    function handleImage(input) {
-        const file = input.files[0];
-        if (!file) return;
-        const infoBadge = document.getElementById('unifiedFileInfo');
-        infoBadge.innerText = "⏳ Memproses gambar...";
-        infoBadge.className = "file-status-badge";
-
+    function compressImage(file, callback) {
         const reader = new FileReader();
         reader.onload = function(e) {
             const img = new Image();
@@ -579,18 +1481,31 @@
                 let w = img.width, h = img.height;
                 if (w > h && w > MAX_DIM) { h *= MAX_DIM / w; w = MAX_DIM; }
                 else if (h > MAX_DIM) { w *= MAX_DIM / h; h = MAX_DIM; }
-                canvas.width = w; canvas.height = h;
+                canvas.width = w;
+                canvas.height = h;
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, w, h);
-                currentPhotoBase64 = canvas.toDataURL('image/jpeg', 0.5);
-                infoBadge.innerHTML = "✔ Foto Berhasil Dilampirkan!";
-                infoBadge.className = "file-status-badge success";
+                callback(canvas.toDataURL('image/jpeg', 0.5));
             };
             img.src = e.target.result;
         };
         reader.readAsDataURL(file);
     }
-    
+
+    function handleImage(input) {
+        const file = input.files[0];
+        if (!file) return;
+        const infoBadge = document.getElementById('unifiedFileInfo');
+        infoBadge.innerText = "⏳ Memproses gambar...";
+        infoBadge.className = "file-status-badge";
+
+        compressImage(file, (base64) => {
+            currentPhotoBase64 = base64;
+            infoBadge.innerHTML = "✔ Foto Baru Berhasil Dilampirkan!";
+            infoBadge.className = "file-status-badge success";
+        });
+    }
+
     function renderPartCards() {
         Object.keys(partsList).forEach(gKey => {
             const container = document.getElementById(gKey.replace('group', 'partGroup'));
@@ -603,19 +1518,23 @@
     }
     renderPartCards();
 
+    function parseSafeDate(t) {
+        if (!t) return null;
+        let normalized = String(t).trim().replace(' ', 'T');
+        let d = new Date(normalized);
+        return isNaN(d.getTime()) ? null : d;
+    }
+
     function updatePartCardsStatus() {
         let latestReplacements = {};
         reportHistory.forEach(item => {
             if (item.jenisLaporan === 'Penggantian Part RO') {
-                let parts = item.laporan.split('|');
+                let parts = (item.laporan || '').split('|');
                 let pName = parts[1] ? parts[1].trim() : '';
                 if (pName) {
-                    let tStr = item.waktu.replace(' ', 'T'); 
-                    let d = new Date(tStr);
-                    if (!isNaN(d.getTime())) {
-                        if (!latestReplacements[pName] || d > latestReplacements[pName].date) {
-                            latestReplacements[pName] = { date: d, dateStr: item.waktu.substring(0, 10) };
-                        }
+                    let d = parseSafeDate(item.waktu);
+                    if (d && (!latestReplacements[pName] || d > latestReplacements[pName].date)) {
+                        latestReplacements[pName] = { date: d };
                     }
                 }
             }
@@ -629,8 +1548,7 @@
 
                 if (latestReplacements[item.name]) {
                     const lastDate = latestReplacements[item.name].date;
-                    const diffTime = Math.abs(now - lastDate);
-                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    const diffDays = Math.floor((now - lastDate) / (1000 * 60 * 60 * 24));
                     const remainingDays = item.lifeDays - diffDays;
 
                     if (remainingDays < 0) {
@@ -669,11 +1587,14 @@
     function triggerReplacePart(partName) {
         document.getElementById('partNameInput').value = partName;
         document.getElementById('partModalTitle').innerText = `Ganti Part: ${partName}`;
-        
+
         const now = new Date();
-        document.getElementById('partTgl').value = now.toISOString().split('T')[0];
-        document.getElementById('partJam').value = now.toTimeString().slice(0,5);
-        
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        document.getElementById('partTgl').value = `${year}-${month}-${day}`;
+        document.getElementById('partJam').value = now.toTimeString().slice(0, 5);
+
         document.getElementById('partTeknisi').value = "";
         document.getElementById('partCatatan').value = "";
         partPhotoBase64 = "";
@@ -694,30 +1615,16 @@
         infoBadge.innerText = "⏳ Memproses gambar...";
         infoBadge.className = "file-status-badge";
 
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const img = new Image();
-            img.onload = function() {
-                const canvas = document.createElement('canvas');
-                const MAX_DIM = 400;
-                let w = img.width, h = img.height;
-                if (w > h && w > MAX_DIM) { h *= MAX_DIM / w; w = MAX_DIM; }
-                else if (h > MAX_DIM) { w *= MAX_DIM / h; h = MAX_DIM; }
-                canvas.width = w; canvas.height = h;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, w, h);
-                partPhotoBase64 = canvas.toDataURL('image/jpeg', 0.5);
-                infoBadge.innerHTML = "✔ Foto Part Dilampirkan!";
-                infoBadge.className = "file-status-badge success";
-            };
-            img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
+        compressImage(file, (base64) => {
+            partPhotoBase64 = base64;
+            infoBadge.innerHTML = "✔ Foto Part Dilampirkan!";
+            infoBadge.className = "file-status-badge success";
+        });
     }
 
     function submitPartForm(e) {
         e.preventDefault();
-        if(partPhotoBase64 === "") {
+        if (partPhotoBase64 === "") {
             alert("Harap lampirkan foto part!");
             return;
         }
@@ -728,15 +1635,15 @@
         const petugas = document.getElementById('partTeknisi').value;
         const catatan = document.getElementById('partCatatan').value;
 
-        submitToServer({ 
-            waktu: `${tgl} ${jam}`, 
-            petugas: petugas, 
-            jenisLaporan: "Penggantian Part RO", 
-            laporan: `[LOG PENGGANTIAN PART]|${partName}|${catatan}`, 
-            foto: partPhotoBase64 
-        }, `Penggantian part ${partName} berhasil dicatat!`);
-
-        closePartModal();
+        submitToServer({
+            waktu: `${tgl} ${jam}`,
+            petugas: petugas,
+            jenisLaporan: "Penggantian Part RO",
+            laporan: `[LOG PENGGANTIAN PART]|${partName}|${catatan}`,
+            foto: partPhotoBase64
+        }, `Penggantian part ${partName} berhasil dicatat!`, () => {
+            closePartModal();
+        });
     }
 
     function fetchData() {
@@ -753,9 +1660,8 @@
                     calculatePendingAndGroupLogs();
                     renderWeeklyHistory();
                     renderPartHistory();
-                    checkWeeklyStatus(); 
-                    updatePartCardsStatus(); 
-                    
+                    checkWeeklyStatus();
+                    updatePartCardsStatus();
                     updateServerBadge(true, "✔ Terhubung dengan Server");
                 } else {
                     updateServerBadge(false, "⚠️ Format Data Server Salah");
@@ -782,64 +1688,278 @@
     }
 
     function checkWeeklyStatus() {
-        const now = new Date();
-        let day = now.getDay(); 
-        let sunday = new Date(now);
-        sunday.setDate(now.getDate() - day);
-        sunday.setHours(0, 0, 0, 0);
-
-        let saturday = new Date(sunday);
-        saturday.setDate(sunday.getDate() + 6);
-        saturday.setHours(23, 59, 59, 999);
-
-        let targetMonth = sunday.getMonth();
-        let targetYear = sunday.getFullYear();
-        let firstDayOfMonth = new Date(targetYear, targetMonth, 1);
-        
-        let firstSundayDate = 1 + (7 - firstDayOfMonth.getDay()) % 7;
-        if (firstDayOfMonth.getDay() === 0) firstSundayDate = 1;
-
-        let weekNum = Math.floor((sunday.getDate() - firstSundayDate) / 7) + 1;
-        let monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-        let monthName = monthNames[targetMonth];
-
-        let isChecked = false;
-        let checkedBy = "";
-
-        for (let item of reportHistory) {
-            if (item.jenisLaporan === 'Pengecekan Rutin RO') {
-                let tStr = item.waktu.replace(' ', 'T'); 
-                let d = new Date(tStr);
-                if (!isNaN(d.getTime())) {
-                    if (d >= sunday && d <= saturday) {
-                        isChecked = true;
-                        checkedBy = item.petugas;
-                        break;
-                    }
-                }
-            }
-        }
-
         const statusBox = document.getElementById('weeklyStatusBox');
-        if (isChecked) {
+        const routineLogs = reportHistory
+            .filter(item => item.jenisLaporan === 'Pengecekan Rutin RO' && parseSafeDate(item.waktu))
+            .sort((a, b) => parseTime(b.waktu) - parseTime(a.waktu));
+
+        if (routineLogs.length > 0) {
+            const latest = routineLogs[0];
+            const dDate = latest.waktu.includes('T') ? latest.waktu.replace('T', ' ').substring(0, 16) : latest.waktu;
             statusBox.innerHTML = `
-                <div style="font-size:28px;">✅</div>
+                <div style="font-size:26px;">✅</div>
                 <div>
-                    <div style="font-size:13px; font-weight:700; color:#166534;">SUDAH DICEK MINGGU INI</div>
-                    <div style="font-size:11px; color:#166534; margin-top:2px;">Terhitung: Minggu ke-${weekNum} ${monthName} (Oleh: ${checkedBy})</div>
+                    <div style="font-size:12.5px; font-weight:700; color:#166534;">PENGECEKAN TERAKHIR</div>
+                    <div style="font-size:11px; color:#166534; margin-top:2px;">🕒 ${escapeHtml(dDate)} • Oleh: <b>${escapeHtml(latest.petugas || '-')}</b></div>
                 </div>`;
             statusBox.style.background = '#f0fdf4';
             statusBox.style.border = '1px solid #bbf7d0';
         } else {
             statusBox.innerHTML = `
-                <div style="font-size:28px;">⚠️</div>
+                <div style="font-size:26px;">⚠️</div>
                 <div>
-                    <div style="font-size:13px; font-weight:700; color:#991b1b;">BELUM ADA LAPORAN MINGGU INI</div>
-                    <div style="font-size:11px; color:#991b1b; margin-top:2px;">Jadwal: Minggu ke-${weekNum} ${monthName}</div>
+                    <div style="font-size:12.5px; font-weight:700; color:#991b1b;">PENGECEKAN TERAKHIR</div>
+                    <div style="font-size:11px; color:#991b1b; margin-top:2px;">Belum ada data pengecekan rutin tercatat</div>
                 </div>`;
             statusBox.style.background = '#fef2f2';
             statusBox.style.border = '1px solid #fecaca';
         }
+    }
+
+    // Rentang mingguan penuh 7 hari (Minggu s.d. Sabtu, misal 29 Nov–5 Des 2026)
+    function buildMonthWeeks(year, monthIndex) {
+        const firstDay = new Date(year, monthIndex, 1);
+        const lastDay = new Date(year, monthIndex + 1, 0);
+        const monthShort = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agt", "Sep", "Okt", "Nov", "Des"];
+        const weeks = [];
+
+        const firstSundayOffset = (7 - firstDay.getDay()) % 7;
+        const firstSundayDate = 1 + firstSundayOffset;
+
+        let weekCounter = 1;
+        let curSunday = new Date(year, monthIndex, firstSundayDate);
+
+        while (curSunday <= lastDay) {
+            const curSaturday = new Date(curSunday.getFullYear(), curSunday.getMonth(), curSunday.getDate() + 6);
+
+            const startLabel = `${curSunday.getDate()} ${monthShort[curSunday.getMonth()]}`;
+            const endLabel = `${curSaturday.getDate()} ${monthShort[curSaturday.getMonth()]} ${curSaturday.getFullYear()}`;
+            const rangeText = `${startLabel}–${endLabel}`;
+
+            const defaultDateStr = `${curSunday.getFullYear()}-${String(curSunday.getMonth() + 1).padStart(2, '0')}-${String(curSunday.getDate()).padStart(2, '0')}`;
+
+            const startBound = new Date(curSunday.getFullYear(), curSunday.getMonth(), curSunday.getDate(), 0, 0, 0, 0);
+            const endBound = new Date(curSaturday.getFullYear(), curSaturday.getMonth(), curSaturday.getDate(), 23, 59, 59, 999);
+
+            weeks.push({
+                weekNo: weekCounter++,
+                rangeText,
+                defaultDateStr,
+                startBound,
+                endBound,
+                entries: []
+            });
+
+            curSunday = new Date(curSunday.getFullYear(), curSunday.getMonth(), curSunday.getDate() + 7);
+        }
+
+        return weeks;
+    }
+
+    function selectWeekCard(weekNo) {
+        selectedWeekNo = (selectedWeekNo === weekNo) ? null : weekNo;
+        renderWeeklyHistory();
+    }
+
+    function clearSelectedWeek() {
+        selectedWeekNo = null;
+        renderWeeklyHistory();
+    }
+
+    function jumpToFillWeek(dateStr, weekNo, periodLabel) {
+        selectedWeekNo = weekNo;
+        if (editingTarget) {
+            cancelEditMode();
+        } else {
+            resetWeeklyFormInputs();
+        }
+        const dateInput = document.getElementById('tglCheck');
+        if (dateInput && dateStr) {
+            dateInput.value = dateStr;
+        }
+        const techInput = document.getElementById('namaTeknisi');
+        if (techInput) {
+            techInput.focus({ preventScroll: true });
+        }
+        const targetEl = document.getElementById('waktuTeknisiSection');
+        if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function renderWeeklyBreakdown(monthStr, yearStr) {
+        const box = document.getElementById('weeklyBreakdownContainer');
+        if (!box) return;
+
+        const targetYear = parseInt(yearStr, 10) || new Date().getFullYear();
+        const monthNamesObj = {
+            "01": "Januari", "02": "Februari", "03": "Maret", "04": "April",
+            "05": "Mei", "06": "Juni", "07": "Juli", "08": "Agustus",
+            "09": "September", "10": "Oktober", "11": "November", "12": "Desember"
+        };
+
+        const mIdx = monthStr ? (parseInt(monthStr, 10) - 1) : new Date().getMonth();
+        const monthLabel = monthNamesObj[monthStr] || monthNamesObj[String(mIdx + 1).padStart(2, '0')];
+        const weeks = buildMonthWeeks(targetYear, mIdx);
+
+        reportHistory.forEach(item => {
+            if (!item.waktu || item.jenisLaporan !== 'Pengecekan Rutin RO') return;
+            const d = parseSafeDate(item.waktu);
+            if (!d) return;
+            const wMatch = weeks.find(w => d >= w.startBound && d <= w.endBound);
+            if (wMatch) {
+                wMatch.entries.push(item);
+            }
+        });
+
+        if (selectedWeekNo !== null && !weeks.some(w => w.weekNo === selectedWeekNo)) {
+            selectedWeekNo = null;
+        }
+
+        const completedCount = weeks.filter(w => w.entries.length > 0).length;
+        const allDone = completedCount === weeks.length;
+
+        const headerBadgeHtml = allDone
+            ? `<span class="weekly-tracker-badge" style="background:#dcfce7; color:#166534;">✔ Lengkap ${completedCount}/${weeks.length} Minggu</span>`
+            : `<span class="weekly-tracker-badge" style="background:#fee2e2; color:#b91c1c;">⚠️ Terisi ${completedCount}/${weeks.length} Minggu</span>`;
+
+        const rowsHtml = weeks.map(w => {
+            const isSelected = selectedWeekNo === w.weekNo;
+            const selectedClass = isSelected ? ' is-selected' : '';
+
+            if (w.entries.length > 0) {
+                const techNames = [...new Set(w.entries.map(e => (e.petugas || '').trim()).filter(Boolean))].join(', ');
+                return `<div class="week-row-card is-done${selectedClass}" onclick="selectWeekCard(${w.weekNo})" title="Klik untuk menampilkan riwayat Minggu ke-${w.weekNo}">
+                    <div>
+                        <div class="week-label-main">Minggu ke-${w.weekNo} <span style="font-weight:500; color:#475569;">(${escapeHtml(w.rangeText)})</span></div>
+                        <div class="week-label-sub">Teknisi: ${escapeHtml(techNames || '-')} • ${w.entries.length} laporan${isSelected ? ' • Sedang difilter' : ''}</div>
+                    </div>
+                    <div class="week-actions-right">
+                        <span class="week-pill-done">✔ Sudah Dicek</span>
+                    </div>
+                </div>`;
+            }
+
+            return `<div class="week-row-card is-missing${selectedClass}" onclick="selectWeekCard(${w.weekNo})" title="Klik untuk melihat/mengisi Minggu ke-${w.weekNo}">
+                <div>
+                    <div class="week-label-main">Minggu ke-${w.weekNo} <span style="font-weight:500; color:#475569;">(${escapeHtml(w.rangeText)})</span></div>
+                    <div class="week-label-sub" style="color:#b91c1c; font-weight:600;">Belum ada laporan${isSelected ? ' • Sedang difilter' : ''}</div>
+                </div>
+                <div class="week-actions-right">
+                    <button type="button" class="week-btn-fill" onclick="event.stopPropagation(); jumpToFillWeek('${w.defaultDateStr}', ${w.weekNo}, '${escapeHtml(monthLabel)} ${targetYear}')">➕ Isi Minggu ${w.weekNo}</button>
+                </div>
+            </div>`;
+        }).join('');
+
+        const activeWeekObj = weeks.find(w => w.weekNo === selectedWeekNo);
+        const filterNoticeHtml = activeWeekObj
+            ? `<div class="weekly-filter-bar">
+                <span>🔍 Riwayat difilter: <b>Minggu ke-${activeWeekObj.weekNo}</b> (${escapeHtml(activeWeekObj.rangeText)})</span>
+                <button type="button" class="btn-reset-week-filter" onclick="clearSelectedWeek()">Tampilkan Semua</button>
+            </div>`
+            : '';
+
+        box.innerHTML = `
+            <div class="weekly-tracker-header">
+                <div class="weekly-tracker-title">🗓️ Rekap Mingguan • ${escapeHtml(monthLabel)} ${targetYear}</div>
+                ${headerBadgeHtml}
+            </div>
+            <div class="weekly-grid">${rowsHtml}</div>
+            ${filterNoticeHtml}
+        `;
+    }
+
+    function onFilterPeriodChange() {
+        selectedWeekNo = null;
+        renderWeeklyHistory();
+    }
+
+    function isLifetimeAlarmOnly(segText) {
+        return /Alarm Lifetime|Nyala \(Alarm Lifetime\)/i.test(segText || '');
+    }
+
+    function isSegmentTroubled(segText) {
+        if (!segText || isLifetimeAlarmOnly(segText)) return false;
+        return /Bermasalah|Trouble|Kotor|Mati|Kurang/i.test(segText);
+    }
+
+    function splitCombinedItems(str) {
+        const items = [];
+        let depth = 0;
+        let start = 0;
+        for (let i = 0; i < str.length; i++) {
+            const ch = str[i];
+            if (ch === '(') depth++;
+            else if (ch === ')') depth = Math.max(0, depth - 1);
+            else if (ch === ',' && depth === 0) {
+                const part = str.slice(start, i).trim();
+                if (part) items.push(part);
+                start = i + 1;
+            }
+        }
+        const tail = str.slice(start).trim();
+        if (tail) items.push(tail);
+        return items;
+    }
+
+    function parseSubgroupItemWithParen(token) {
+        const trimmed = (token || '').trim();
+        const openIdx = trimmed.indexOf('(');
+        if (openIdx === -1) {
+            return { label: trimmed, value: '' };
+        }
+        const label = trimmed.slice(0, openIdx).trim();
+        let depth = 0;
+        let closeIdx = -1;
+        for (let i = openIdx; i < trimmed.length; i++) {
+            if (trimmed[i] === '(') depth++;
+            else if (trimmed[i] === ')') {
+                depth--;
+                if (depth === 0) {
+                    closeIdx = i;
+                    break;
+                }
+            }
+        }
+        if (closeIdx === -1) {
+            return { label, value: trimmed.slice(openIdx + 1).trim() };
+        }
+        const insideParen = trimmed.slice(openIdx + 1, closeIdx).trim();
+        const afterParen = trimmed.slice(closeIdx + 1).trim();
+        const combinedVal = afterParen ? `${insideParen} ${afterParen}`.trim() : insideParen;
+        return { label, value: combinedVal };
+    }
+
+    function parseSingleItemToken(token) {
+        return parseSubgroupItemWithParen(token);
+    }
+
+    function extractTroubleFragmentsFromLine(line) {
+        const cleanLine = line.replace(/^•\s*/, '').trim();
+        if (!cleanLine || !isSegmentTroubled(cleanLine)) return [];
+
+        const colonIdx = cleanLine.indexOf(':');
+        if (colonIdx === -1) {
+            return [{ key: cleanLine, text: cleanLine }];
+        }
+
+        const areaPrefix = cleanLine.slice(0, colonIdx).trim();
+        const rest = cleanLine.slice(colonIdx + 1).trim();
+        const parts = splitCombinedItems(rest);
+
+        const matched = parts.filter(p => isSegmentTroubled(p));
+        if (matched.length > 0 && parts.length > 1) {
+            return matched.map(m => {
+                const parsed = parseSingleItemToken(m);
+                const uniqueKey = `${areaPrefix} - ${parsed.label}`;
+                return {
+                    key: uniqueKey,
+                    text: `${areaPrefix} - ${parsed.label}: ${parsed.value || m}`
+                };
+            });
+        }
+
+        return [{ key: areaPrefix, text: cleanLine }];
     }
 
     function calculatePendingAndGroupLogs() {
@@ -848,16 +1968,45 @@
         reportHistory.forEach(item => {
             if (!item.laporan) return;
             if (item.laporan.includes('[LOG PERBAIKAN SELESAI]')) {
-                let parts = item.laporan.split('|'); if (parts[1]) delete issuesMap[parts[1].trim()];
+                let parts = item.laporan.split('|');
+                if (parts[1]) {
+                    const targetKey = parts[1].trim();
+                    delete issuesMap[targetKey];
+                    Object.keys(issuesMap).forEach(k => {
+                        if (k.startsWith(targetKey + ' - ') || k.startsWith(targetKey)) {
+                            delete issuesMap[k];
+                        }
+                    });
+                }
             } else if (item.laporan.includes('[LOG BYPASS]')) {
-                let parts = item.laporan.split('|'); let loc = parts[1] ? parts[1].trim() : '';
-                if (loc && issuesMap[loc]) { issuesMap[loc].isBypass = true; issuesMap[loc].bypassNote = parts[3]; issuesMap[loc].bypassBy = item.petugas; }
+                let parts = item.laporan.split('|');
+                let loc = parts[1] ? parts[1].trim() : '';
+                if (loc) {
+                    if (issuesMap[loc]) {
+                        issuesMap[loc].isBypass = true;
+                        issuesMap[loc].bypassNote = parts[3];
+                        issuesMap[loc].bypassBy = item.petugas;
+                    }
+                    Object.keys(issuesMap).forEach(k => {
+                        if (k.startsWith(loc + ' - ') || k === loc) {
+                            issuesMap[k].isBypass = true;
+                            issuesMap[k].bypassNote = parts[3];
+                            issuesMap[k].bypassBy = item.petugas;
+                        }
+                    });
+                }
             } else {
                 item.laporan.split('\n').forEach(line => {
-                    if (line.includes('Trouble') || line.includes('Kotor') || line.includes('Mati') || line.includes('Kurang') || line.includes('Bermasalah')) {
-                        let loc = line.split(':')[0].replace('•', '').trim();
-                        issuesMap[loc] = { loc: loc, issue: line, waktu: item.waktu, petugas: item.petugas, isBypass: false };
-                    }
+                    const fragments = extractTroubleFragmentsFromLine(line);
+                    fragments.forEach(frag => {
+                        issuesMap[frag.key] = {
+                            loc: frag.key,
+                            issue: frag.text,
+                            waktu: item.waktu,
+                            petugas: item.petugas,
+                            isBypass: false
+                        };
+                    });
                 });
             }
         });
@@ -870,115 +2019,656 @@
         if (pendingIssues.length === 0) { container.innerHTML = ''; return; }
         let html = `<div class="pending-alert-box"><strong>⚠️ Kendala Belum Tuntas:</strong>`;
         pendingIssues.forEach((item, idx) => {
-            html += `<div class="pending-item"><div><strong>${item.loc}</strong>: ${item.issue}</div>${item.isBypass ? `<div style="color:#b45309; font-size:10px;">🔧 Akali/Bypass: ${item.bypassNote} (oleh ${item.bypassBy})</div>` : ''}<div style="margin-top:4px;">${!item.isBypass ? `<button class="btn-bypass" type="button" onclick="actionBypass(${idx})">🛠️ Tangani Sementara</button>` : ''}<button class="btn-resolve" type="button" onclick="actionResolve(${idx})">✔ Perbaikan Permanen</button></div></div>`;
+            html += `<div class="pending-item">
+                <div><strong>${escapeHtml(item.loc)}</strong></div>
+                <span class="pending-trouble-text">${escapeHtml(item.issue)}</span>
+                ${item.isBypass ? `<div style="color:#92400e; background:#fef3c7; padding:3px 6px; border-radius:4px; font-size:10px; margin-top:4px; font-weight:600;">👁️ Normal (Perlu Pengawasan) — Diakali: ${escapeHtml(item.bypassNote)} (oleh ${escapeHtml(item.bypassBy)})</div>` : ''}
+                <div style="margin-top:4px;">
+                    ${!item.isBypass ? `<button class="btn-bypass" type="button" onclick="actionBypass(${idx})">🛠️ Tangani Sementara</button>` : ''}
+                    <button class="btn-resolve" type="button" onclick="actionResolve(${idx})">✔ Perbaikan Permanen</button>
+                </div>
+            </div>`;
         });
         container.innerHTML = html + `</div>`;
+    }
+
+    function formatNowLocal() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d} ${now.toTimeString().slice(0, 5)}`;
     }
 
     function actionBypass(idx) {
         const p = prompt("Nama Teknisi:"); if (!p) return;
         const n = prompt("Catatan Penanganan Sementara (Bypass):"); if (!n) return;
-        submitToServer({ waktu: new Date().toISOString().replace('T', ' ').slice(0, 16), petugas: p, jenisLaporan: "Penanganan Sementara (Bypass)", laporan: `[LOG BYPASS]|${pendingIssues[idx].loc}|${pendingIssues[idx].issue}|${n}`, foto: "" }, "Tindakan sementara dicatat!");
+        submitToServer({ waktu: formatNowLocal(), petugas: p, jenisLaporan: "Penanganan Sementara (Bypass)", laporan: `[LOG BYPASS]|${pendingIssues[idx].loc}|${pendingIssues[idx].issue}|${n}`, foto: "" }, "Tindakan sementara dicatat! Status diperbarui menjadi Normal (Perlu Pengawasan).");
     }
 
     function actionResolve(idx) {
         const p = prompt("Nama Teknisi Perbaikan:"); if (!p) return;
         const n = prompt("Catatan Perbaikan / Part Diganti:"); if (!n) return;
-        submitToServer({ waktu: new Date().toISOString().replace('T', ' ').slice(0, 16), petugas: p, jenisLaporan: "Perbaikan Tuntas", laporan: `[LOG PERBAIKAN SELESAI]|${pendingIssues[idx].loc}|${pendingIssues[idx].issue}|${n}`, foto: "" }, "Perbaikan selesai dicatat!");
+        submitToServer({ waktu: formatNowLocal(), petugas: p, jenisLaporan: "Perbaikan Tuntas", laporan: `[LOG PERBAIKAN SELESAI]|${pendingIssues[idx].loc}|${pendingIssues[idx].issue}|${n}`, foto: "" }, "Perbaikan selesai dicatat!");
     }
 
-    const parseTime = (t) => { let d = new Date(t); return isNaN(d.getTime()) ? 0 : d.getTime(); };
+    const parseTime = (t) => {
+        const d = parseSafeDate(t);
+        return d ? d.getTime() : 0;
+    };
 
-    function renderWeeklyHistory() {
-        const tbody = document.getElementById('weeklyHistoryBody');
-        const fB = document.getElementById('filterBulan').value;
-        const fT = document.getElementById('filterTahunA').value;
+    function getItemFollowUpStatus(candidateKeys, itemTime) {
+        let bypassInfo = null;
+        for (let i = 0; i < reportHistory.length; i++) {
+            const log = reportHistory[i];
+            if (parseTime(log.waktu) >= itemTime && log.laporan) {
+                const matchedFix = candidateKeys.find(k => log.laporan.includes(`[LOG PERBAIKAN SELESAI]|${k}|`));
+                if (matchedFix) {
+                    const p = log.laporan.split('|');
+                    return {
+                        state: 'fixed',
+                        note: p[3] || '-',
+                        by: log.petugas
+                    };
+                }
+                const matchedBypass = candidateKeys.find(k => log.laporan.includes(`[LOG BYPASS]|${k}|`));
+                if (matchedBypass) {
+                    const p = log.laporan.split('|');
+                    bypassInfo = {
+                        state: 'monitored',
+                        note: p[3] || '-',
+                        by: log.petugas
+                    };
+                }
+            }
+        }
+        return bypassInfo || { state: 'active' };
+    }
 
-        const monthNamesObj = {"": "Semua Bulan", "01": "Januari", "02": "Februari", "03": "Maret", "04": "April", "05": "Mei", "06": "Juni", "07": "Juli", "08": "Agustus", "09": "September", "10": "Oktober", "11": "November", "12": "Desember"};
-        document.getElementById('printPeriodText').innerText = `Periode: ${monthNamesObj[fB]} ${fT}`;
+    function renderItemRowHtml(label, value, itemTime, extraCandidateKeys = []) {
+        if (isLifetimeAlarmOnly(value)) {
+            return `<div class="log-item-row is-lifetime-info">
+                <span class="log-item-label" style="color:var(--info-dark); font-weight:600;">${escapeHtml(label)}</span>
+                <span class="log-item-val-lifetime"><span class="log-badge-lifetime">ℹ️ Nyala (Alarm Lifetime)</span></span>
+            </div>`;
+        }
 
-        let filtered = reportHistory.filter(x => {
-            if (!x.waktu) return false;
-            let mMonth = fB ? x.waktu.includes('-' + fB + '-') || x.waktu.includes('/' + fB + '/') || x.waktu.includes('-' + fB + 'T') : true;
-            let mYear = fT ? x.waktu.includes(fT) : true;
-            return mMonth && mYear && x.jenisLaporan === 'Pengecekan Rutin RO'; 
-        });
+        const troubled = isSegmentTroubled(value) || isSegmentTroubled(label);
+        if (!troubled) {
+            return `<div class="log-item-row">
+                <span class="log-item-label">${escapeHtml(label)}</span>
+                <span class="log-item-val-normal">${escapeHtml(value)}</span>
+            </div>`;
+        }
 
-        if (filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Tidak ada data riwayat.</td></tr>`; return; }
+        const followUp = getItemFollowUpStatus([label, ...extraCandidateKeys], itemTime);
 
-        let html = '';
-        filtered.slice().reverse().forEach(item => {
-            let fHtml = item.foto && item.foto.length > 50 ? `<img src="${item.foto}" style="width:45px; height:45px; object-fit:cover; border-radius:4px; cursor:pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.2);" onclick="openPhotoModal('${item.foto}')">` : '<span style="color:#94a3b8; font-size:10px;">-</span>';
-            let itemTime = parseTime(item.waktu);
-            
-            let troubleLines = [];
-            let hasCatatan = false;
-            let catatanText = '';
-            let infoGaram = ''; 
+        if (followUp.state === 'monitored') {
+            return `<div class="log-item-row is-monitored">
+                <div class="log-item-row-line">
+                    <span class="log-item-label-monitor">👁️ ${escapeHtml(label)}</span>
+                    <span class="log-item-val-monitor"><span class="log-badge-monitor">Normal (Perlu Pengawasan)</span></span>
+                </div>
+                <div class="log-monitor-note">
+                    Kendala awal: ${escapeHtml(value)} • Diakali: ${escapeHtml(followUp.note)} (${escapeHtml(followUp.by)})
+                </div>
+            </div>`;
+        }
 
-            (item.laporan || '').split('\n').forEach(line => {
-                if (line.includes('[PENGECEKAN RO MINGGUAN]')) return;
-                
-                if (line.includes('Catatan Tambahan:')) {
-                    if (!line.includes('Catatan Tambahan: -')) {
-                        hasCatatan = true;
-                        catatanText = line.replace('• Catatan Tambahan:', '').trim();
-                    }
+        const fixBadge = followUp.state === 'fixed'
+            ? `<div class="log-resolved-note">✔ Selesai diperbaiki: ${escapeHtml(followUp.note)} (${escapeHtml(followUp.by)})</div>`
+            : '';
+
+        return `<div class="log-item-row is-trouble">
+            <div class="log-item-row-line">
+                <span class="log-item-label-red">⚠️ ${escapeHtml(label)}</span>
+                <span class="log-item-val-red"><span class="log-badge-red">${escapeHtml(value)}</span></span>
+            </div>
+            ${fixBadge}
+        </div>`;
+    }
+
+    function analyzeReportContent(rawReportText, itemTime) {
+        const sec1Items = [];
+        const sec2Items = [];
+        const sec3Items = [];
+        const sec4Subgroups = {
+            "A. HD REGULER": [],
+            "B. HD ISOLASI": [],
+            "C. HD ICU": [],
+            "D. LAB & CSSU": []
+        };
+
+        let garamValue = "";
+        let catatanTambahan = "";
+        let lifetimeNotices = [];
+        let troubleNotices = [];
+        let monitoredNotices = [];
+
+        (rawReportText || '').split('\n').forEach(rawLine => {
+            const line = rawLine.replace(/^•\s*/, '').trim();
+            if (!line || line.includes('[PENGECEKAN RO MINGGUAN]')) return;
+
+            if (line.startsWith('Catatan Tambahan:')) {
+                const txt = line.replace('Catatan Tambahan:', '').trim();
+                if (txt && txt !== '-') catatanTambahan = txt;
+                return;
+            }
+
+            if (line.startsWith('Pengisian Garam:')) {
+                garamValue = line.replace('Pengisian Garam:', '').trim();
+                return;
+            }
+
+            const colonIdx = line.indexOf(':');
+            if (colonIdx === -1) return;
+
+            const key = line.slice(0, colonIdx).trim();
+            const val = line.slice(colonIdx + 1).trim();
+
+            const recordItemState = (areaPrefix, lbl, vStr, keys) => {
+                const fullName = areaPrefix ? `${areaPrefix} - ${lbl}` : lbl;
+                if (isLifetimeAlarmOnly(vStr)) {
+                    lifetimeNotices.push(`Pemberitahuan ${fullName}: Alarm lifetime aktif (tidak mengganggu produksi, dijadwalkan penggantian part).`);
                     return;
                 }
-
-                if (line.includes('Pengisian Garam:')) {
-                    infoGaram = line.replace('• ', '').trim();
-                    return; 
+                if (isSegmentTroubled(lbl) || isSegmentTroubled(vStr)) {
+                    const st = getItemFollowUpStatus([lbl, ...keys], itemTime);
+                    if (st.state === 'monitored') {
+                        monitoredNotices.push(`Pengawasan ${fullName}: ${vStr} (diakali: ${st.note}).`);
+                    } else if (st.state === 'active') {
+                        troubleNotices.push(`Kendala ${fullName}: ${vStr}.`);
+                    }
                 }
+            };
 
-                if (line.includes('Trouble') || line.includes('Kotor') || line.includes('Mati') || line.includes('Kurang') || line.includes('Bermasalah')) {
-                    let locMatch = line.split(':')[0].replace('•', '').trim();
-                    let resolution = null;
-                    for (let i = 0; i < reportHistory.length; i++) {
-                        let log = reportHistory[i];
-                        if (parseTime(log.waktu) >= itemTime) {
-                            if (log.laporan.includes(`[LOG PERBAIKAN SELESAI]|${locMatch}|`)) { resolution = { type: 'fix', action: log.laporan.split('|')[3], by: log.petugas }; break; } 
-                            else if (log.laporan.includes(`[LOG BYPASS]|${locMatch}|`)) { resolution = { type: 'bypass', action: log.laporan.split('|')[3], by: log.petugas }; }
-                        }
-                    }
-                    if (resolution) {
-                        troubleLines.push(`<div style="margin-bottom:6px;"><s style="color:var(--danger);">${line}</s><br><span style="color:${resolution.type === 'bypass' ? '#b45309' : 'var(--brand-green)'}; font-size:10px; background:${resolution.type === 'bypass' ? 'var(--warning-bg)' : 'var(--brand-light)'}; padding:2px 4px; border-radius:4px; display:inline-block; margin-top:2px;">${resolution.type === 'bypass' ? '🔧 Diakali:' : '✔ Selesai:'} ${resolution.action} (${resolution.by})</span></div>`);
-                    } else {
-                        troubleLines.push(`<div style="color:var(--danger); font-weight:700; margin-bottom:6px;">${line}</div>`);
-                    }
+            if (["Torn Penampungan", "Pompa Distribusi", "Selenoid & Sensor Apung", "Media Multi", "Media Softener", "Media Carbon 1", "Media Carbon 2"].includes(key)) {
+                recordItemState("", key, val, []);
+                sec1Items.push(renderItemRowHtml(key, val, itemTime));
+                return;
+            }
+
+            if (["Air Baku Tangki", "Air Baku Pompa", "Air Baku Selenoid"].includes(key)) {
+                const shortLabel = key.replace(/^Air Baku\s+/i, '');
+                recordItemState("Air Baku Filter", shortLabel, val, [key]);
+                sec2Items.push(renderItemRowHtml(shortLabel, val, itemTime, [key]));
+                return;
+            }
+
+            if (["Mesin Panel", "Mesin Pompa", "Mesin Carbon", "Mesin Cartridge"].includes(key)) {
+                const shortLabel = key.replace(/^Mesin\s+/i, '');
+                recordItemState("Mesin RO", shortLabel, val, [key]);
+                sec3Items.push(renderItemRowHtml(shortLabel, val, itemTime, [key]));
+                return;
+            }
+
+            const areaMap = {
+                "HD Reguler": "A. HD REGULER",
+                "HD Isolasi": "B. HD ISOLASI",
+                "HD ICU": "C. HD ICU",
+                "LAB & CSSU": "D. LAB & CSSU"
+            };
+            if (areaMap[key]) {
+                const subKey = areaMap[key];
+                const subTokens = splitCombinedItems(val);
+                subTokens.forEach(tok => {
+                    const parsed = parseSingleItemToken(tok);
+                    const cKeys = [`${key} - ${parsed.label}`, key];
+                    recordItemState(key, parsed.label, parsed.value, cKeys);
+                    sec4Subgroups[subKey].push(
+                        renderItemRowHtml(parsed.label, parsed.value, itemTime, cKeys)
+                    );
+                });
+            }
+        });
+
+        let groupsHtml = '';
+        if (sec1Items.length > 0 || garamValue) {
+            groupsHtml += `<div class="log-group-box">
+                <div class="log-group-title">1. AIR BAKU & MEDIA FILTER</div>
+                ${sec1Items.join('')}
+                ${garamValue ? renderItemRowHtml("Pengisian Garam", garamValue, itemTime) : ''}
+            </div>`;
+        }
+        if (sec2Items.length > 0) {
+            groupsHtml += `<div class="log-group-box">
+                <div class="log-group-title">2. AIR BAKU FILTER</div>
+                ${sec2Items.join('')}
+            </div>`;
+        }
+        if (sec3Items.length > 0) {
+            groupsHtml += `<div class="log-group-box">
+                <div class="log-group-title">3. MESIN PRODUKSI RO</div>
+                ${sec3Items.join('')}
+            </div>`;
+        }
+        const hasSec4 = Object.values(sec4Subgroups).some(arr => arr.length > 0);
+        if (hasSec4) {
+            let sec4Body = '';
+            Object.keys(sec4Subgroups).forEach(subTitle => {
+                if (sec4Subgroups[subTitle].length > 0) {
+                    sec4Body += `<div class="log-subgroup-title">${escapeHtml(subTitle)}</div>${sec4Subgroups[subTitle].join('')}`;
                 }
             });
+            groupsHtml += `<div class="log-group-box">
+                <div class="log-group-title">4. HASIL PRODUKSI RO</div>
+                ${sec4Body}
+            </div>`;
+        }
 
-            let statusHtml = `<div style="font-weight:700; color:var(--brand-navy); margin-bottom:6px;">[PENGECEKAN RO MINGGUAN]</div>`;
-            
-            if (troubleLines.length === 0) {
-                statusHtml += `<div style="color:var(--brand-green); font-size:11px; font-weight:600; display:flex; align-items:center; gap:4px;"><span style="font-size:14px;">✅</span> Seluruh parameter aman & normal</div>`;
-            } else {
-                statusHtml += `<div style="color:var(--brand-green); font-size:11px; font-weight:600; margin-bottom:8px; display:flex; align-items:center; gap:4px;"><span>✅</span> Parameter lainnya aman</div>`;
-                statusHtml += `<div style="border-left:2px solid var(--danger); padding-left:6px; margin-left:2px;">${troubleLines.join('')}</div>`;
+        const noteItems = [];
+        let boxClass = 'is-smooth';
+        const boxTitle = '📌 Catatan Operasional & Produksi';
+
+        if (troubleNotices.length > 0) {
+            boxClass = 'is-alert';
+            troubleNotices.forEach(t => noteItems.push(t));
+        }
+        if (monitoredNotices.length > 0) {
+            if (troubleNotices.length === 0) boxClass = 'is-alert';
+            monitoredNotices.forEach(m => noteItems.push(m));
+        }
+        if (lifetimeNotices.length > 0) {
+            if (troubleNotices.length === 0 && monitoredNotices.length === 0) boxClass = 'is-notice';
+            lifetimeNotices.forEach(l => noteItems.push(l));
+        }
+        if (catatanTambahan) {
+            if (troubleNotices.length === 0 && monitoredNotices.length === 0 && lifetimeNotices.length === 0) {
+                boxClass = 'is-notice';
             }
+            noteItems.push(`Catatan tambahan: ${catatanTambahan}`);
+        }
 
-            if (infoGaram) {
-                let badgeStyle = infoGaram.includes('Tidak') 
-                    ? 'background:#f1f5f9; color:#64748b; border: 1px solid #e2e8f0;' 
-                    : 'background:#eff6ff; color:#1d4ed8; border: 1px solid #bfdbfe; font-weight: 700;';
-                statusHtml += `<div style="margin-top:6px; margin-bottom:2px; font-size:10px; padding:4px 8px; border-radius:4px; display:inline-block; ${badgeStyle}">🧂 ${infoGaram}</div>`;
-            }
+        if (noteItems.length === 0) {
+            boxClass = 'is-smooth';
+            noteItems.push('produksi air RO berjalan dengan lancar');
+        }
 
-            if (hasCatatan) {
-                statusHtml += `<div style="margin-top:6px; color:#475569; font-style:italic; font-size:10px; background:#f1f5f9; padding:6px; border-radius:4px;">📝 <b>Catatan:</b> ${catatanText}</div>`;
-            }
+        const notesBoxHtml = `<div class="report-notes-box ${boxClass}">
+            <div class="report-notes-title">${boxTitle}</div>
+            <ul class="report-notes-list">
+                ${noteItems.map(n => `<li>${escapeHtml(n)}</li>`).join('')}
+            </ul>
+        </div>`;
 
-            let dDate = item.waktu.includes('T') ? item.waktu.replace('T', ' ').substring(0, 16) : item.waktu;
-            html += `<tr><td><b>${dDate}</b><br><span style="color:var(--brand-blue);">👤 ${item.petugas}</span></td><td>${statusHtml}</td><td style="text-align:center; vertical-align:middle;">${fHtml}</td></tr>`;
-        });
-        tbody.innerHTML = html;
+        return {
+            checklistHtml: groupsHtml,
+            notesBoxHtml
+        };
     }
 
-    // ==============================================================================
-    // FUNGSI RENDER MATRIKS JADWAL (DENGAN CUSTOM DROPDOWN)
-    // ==============================================================================
+    function parseSelectWithTrouble(rawVal, validOptions) {
+        let trimmed = (rawVal || '').trim();
+        if (!trimmed) {
+            return { value: validOptions[0], note: '' };
+        }
+
+        const parenTroubleMatch = trimmed.match(/^(.*?)\)\s*\(Trouble:\s*(.+?)\)$/i);
+        if (parenTroubleMatch) {
+            const baseStatus = parenTroubleMatch[1].replace(/\)+$/g, '').trim();
+            const note = parenTroubleMatch[2].trim();
+            const matchedOpt = validOptions.find(o => o.toLowerCase() === baseStatus.toLowerCase()) || 'Bermasalah';
+            return { value: matchedOpt, note };
+        }
+
+        const troubleMatch = trimmed.match(/^(.*?)\s*\)?\s*\(Trouble:\s*(.+?)\)$/i);
+        if (troubleMatch) {
+            const baseStatus = troubleMatch[1].replace(/\)+$/g, '').trim();
+            const note = troubleMatch[2].trim();
+            const matchedOpt = validOptions.find(o => o.toLowerCase() === baseStatus.toLowerCase()) || 'Bermasalah';
+            return { value: matchedOpt, note };
+        }
+
+        const looseTroubleMatch = trimmed.match(/^(.*?)\s*\)?\s*\(?Trouble:\s*(.+)$/i);
+        if (looseTroubleMatch) {
+            const baseStatus = looseTroubleMatch[1].replace(/\)+$/g, '').trim();
+            const note = looseTroubleMatch[2].replace(/\)+$/g, '').trim();
+            const matchedOpt = validOptions.find(o => o.toLowerCase() === baseStatus.toLowerCase()) || 'Bermasalah';
+            return { value: matchedOpt, note };
+        }
+
+        const cleanedExact = trimmed.replace(/\)+$/g, '').trim();
+        const matchedOpt = validOptions.find(o => o.toLowerCase() === cleanedExact.toLowerCase())
+            || validOptions.find(o => o.toLowerCase() === trimmed.toLowerCase());
+        return { value: matchedOpt || validOptions[0], note: '' };
+    }
+
+    function applySelectField(selectId, noteId, rawVal, validOptions, editedItemsTracker) {
+        const sel = document.getElementById(selectId);
+        const noteInput = noteId ? document.getElementById(noteId) : null;
+        if (!sel) return;
+        const parsed = parseSelectWithTrouble(rawVal, validOptions);
+        sel.value = parsed.value;
+        if (noteInput) {
+            const groupBox = sel.closest('.field-row-group');
+            if (parsed.value === 'Bermasalah') {
+                noteInput.style.display = 'block';
+                noteInput.required = true;
+                noteInput.value = parsed.note;
+                if (groupBox) groupBox.classList.add('is-editing-highlight');
+                if (Array.isArray(editedItemsTracker)) {
+                    const lblText = sel.closest('.field-row')?.querySelector('.field-label')?.innerText || selectId;
+                    editedItemsTracker.push(`${lblText}: ${parsed.note || 'Bermasalah'}`);
+                }
+            } else {
+                noteInput.style.display = 'none';
+                noteInput.required = false;
+                noteInput.value = '';
+                if (groupBox) groupBox.classList.remove('is-editing-highlight');
+            }
+        }
+    }
+
+    function startEditHistoryItem(indexInHistory) {
+        const item = reportHistory[indexInHistory];
+        if (!item) return;
+
+        resetWeeklyFormInputs();
+
+        const validExistingPhoto = isLikelyValidPhoto(item.foto) ? String(item.foto).trim() : '';
+
+        editingTarget = {
+            index: indexInHistory,
+            originalWaktu: item.waktu || '',
+            originalPetugas: item.petugas || '',
+            originalJenisLaporan: item.jenisLaporan || 'Pengecekan Rutin RO',
+            originalFoto: validExistingPhoto
+        };
+
+        const d = parseSafeDate(item.waktu);
+        if (d) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            const hh = String(d.getHours()).padStart(2, '0');
+            const mm = String(d.getMinutes()).padStart(2, '0');
+            document.getElementById('tglCheck').value = `${y}-${m}-${day}`;
+            document.getElementById('jamCheck').value = `${hh}:${mm}`;
+        }
+
+        document.getElementById('namaTeknisi').value = item.petugas || '';
+
+        const linesMap = {};
+        (item.laporan || '').split('\n').forEach(rawLine => {
+            const clean = rawLine.replace(/^•\s*/, '').trim();
+            const idx = clean.indexOf(':');
+            if (idx !== -1) {
+                linesMap[clean.slice(0, idx).trim()] = clean.slice(idx + 1).trim();
+            }
+        });
+
+        const editedTroubleList = [];
+
+        applySelectField('air_torn', 'catatan_torn', linesMap['Torn Penampungan'], ['Penuh (Normal)', 'Bermasalah'], editedTroubleList);
+        applySelectField('air_pompa', 'catatan_pompa', linesMap['Pompa Distribusi'], ['Auto', 'Manual', 'Bermasalah'], editedTroubleList);
+        applySelectField('air_selenoid', 'catatan_air_selenoid', linesMap['Selenoid & Sensor Apung'], ['Berfungsi (Normal)', 'Bermasalah'], editedTroubleList);
+
+        const filterDefs = [
+            ['filter_multi', 'catatan_multi', 'Media Multi'],
+            ['filter_softener', 'catatan_softener', 'Media Softener'],
+            ['filter_carbon1', 'catatan_carbon1', 'Media Carbon 1'],
+            ['filter_carbon2', 'catatan_carbon2', 'Media Carbon 2']
+        ];
+        filterDefs.forEach(([sId, cId, kName]) => {
+            const sel = document.getElementById(sId);
+            if (sel) sel.disabled = false;
+            applySelectField(sId, cId, linesMap[kName], ['Bersih (Normal)', 'Bermasalah'], editedTroubleList);
+        });
+        const allClean = filterDefs.every(([sId]) => document.getElementById(sId)?.value === 'Bersih (Normal)');
+        const chkAll = document.getElementById('chkSemuaFilter');
+        if (chkAll) chkAll.checked = allClean;
+
+        const garamRaw = linesMap['Pengisian Garam'] || 'Tidak';
+        const garamSel = document.getElementById('air_garam');
+        const garamBox = document.getElementById('catatan_garam_container');
+        const garamInput = document.getElementById('jumlah_garam');
+        const kgMatch = garamRaw.match(/^Isi\s+([0-9.,]+)/i);
+        if (kgMatch) {
+            garamSel.value = 'Isi';
+            garamBox.style.display = 'block';
+            garamInput.required = true;
+            garamInput.value = kgMatch[1].replace(',', '.');
+            garamSel.closest('.field-row-group')?.classList.add('is-editing-highlight');
+        } else {
+            garamSel.value = 'Tidak';
+            garamBox.style.display = 'none';
+            garamInput.required = false;
+            garamInput.value = '';
+        }
+
+        applySelectField('baku_tangki', 'catatan_baku_tangki', linesMap['Air Baku Tangki'], ['Penuh (Normal)', 'Bermasalah'], editedTroubleList);
+        applySelectField('baku_pompa', 'catatan_baku_pompa', linesMap['Air Baku Pompa'], ['Auto', 'Manual', 'Bermasalah'], editedTroubleList);
+        applySelectField('baku_selenoid', 'catatan_baku_selenoid', linesMap['Air Baku Selenoid'], ['Berfungsi (Normal)', 'Bermasalah'], editedTroubleList);
+
+        applySelectField('prod_panel', 'catatan_prod_panel', linesMap['Mesin Panel'], ['Auto', 'Manual', 'Bermasalah'], editedTroubleList);
+        applySelectField('prod_pompa', 'catatan_prod_pompa', linesMap['Mesin Pompa'], ['Berfungsi (Normal)', 'Bermasalah'], editedTroubleList);
+        applySelectField('prod_carbon', 'catatan_prod_carbon', linesMap['Mesin Carbon'], ['Berfungsi (Normal)', 'Bermasalah'], editedTroubleList);
+        applySelectField('prod_cartridge', 'catatan_prod_cartridge', linesMap['Mesin Cartridge'], ['Bersih', 'Bermasalah'], editedTroubleList);
+
+        const parseSubgroupTokens = (areaText) => {
+            const res = {};
+            splitCombinedItems(areaText || '').forEach(tok => {
+                const parsed = parseSubgroupItemWithParen(tok);
+                if (parsed.label) {
+                    res[parsed.label.toLowerCase()] = parsed.value;
+                }
+            });
+            return res;
+        };
+
+        const applyAreaGroup = (areaKey, prefixLabel, mapIds) => {
+            const tokens = parseSubgroupTokens(linesMap[areaKey] || '');
+            Object.entries(mapIds).forEach(([tokenKey, [sId, cId, opts]]) => {
+                const beforeCount = editedTroubleList.length;
+                applySelectField(sId, cId, tokens[tokenKey], opts, editedTroubleList);
+                if (editedTroubleList.length > beforeCount) {
+                    editedTroubleList[editedTroubleList.length - 1] = `${prefixLabel} — ${editedTroubleList[editedTroubleList.length - 1]}`;
+                }
+            });
+        };
+
+        const uvOpts = ['Nyala (Normal)', 'Nyala (Alarm Lifetime)', 'Bermasalah'];
+        const stdOpts = ['Berfungsi Normal', 'Bermasalah'];
+        const tankOpts = ['Penuh (Normal)', 'Bermasalah'];
+        const bactOpts = ['Baik (Bersih)', 'Bermasalah'];
+
+        applyAreaGroup('HD Reguler', 'HD Reguler', {
+            'tangki': ['hd_reg_tangki', 'catatan_hd_reg_tangki', tankOpts],
+            'selenoid & sensor apung': ['hd_reg_selenoid', 'catatan_hd_reg_selenoid', stdOpts],
+            'pompa distribusi': ['hd_reg_pompa', 'catatan_hd_reg_pompa', stdOpts],
+            'uv': ['hd_reg_uv', 'catatan_hd_reg_uv', uvOpts],
+            'filter': ['hd_reg_filter', 'catatan_hd_reg_filter', bactOpts]
+        });
+
+        applyAreaGroup('HD Isolasi', 'HD Isolasi', {
+            'tangki': ['hd_iso_tangki', 'catatan_hd_iso_tangki', tankOpts],
+            'selenoid & sensor apung': ['hd_iso_selenoid', 'catatan_hd_iso_selenoid', stdOpts],
+            'pompa distribusi': ['hd_iso_pompa', 'catatan_hd_iso_pompa', stdOpts],
+            'uv': ['hd_iso_uv', 'catatan_hd_iso_uv', uvOpts],
+            'filter': ['hd_iso_filter', 'catatan_hd_iso_filter', bactOpts]
+        });
+
+        applyAreaGroup('HD ICU', 'HD ICU', {
+            'tangki': ['hd_icu_tangki', 'catatan_hd_icu_tangki', tankOpts],
+            'selenoid & sensor apung': ['hd_icu_selenoid', 'catatan_hd_icu_selenoid', stdOpts],
+            'pompa distribusi': ['hd_icu_pompa', 'catatan_hd_icu_pompa', stdOpts],
+            'uv': ['hd_icu_uv', 'catatan_hd_icu_uv', uvOpts],
+            'filter': ['hd_icu_filter', 'catatan_hd_icu_filter', bactOpts]
+        });
+
+        applyAreaGroup('LAB & CSSU', 'LAB & CSSU', {
+            'tangki': ['lab_cssu_tangki', 'catatan_lab_cssu_tangki', tankOpts],
+            'selenoid & sensor apung': ['lab_cssu_selenoid', 'catatan_lab_cssu_selenoid', stdOpts],
+            'pompa distribusi': ['lab_cssu_pompa', 'catatan_lab_cssu_pompa', stdOpts]
+        });
+
+        const notesVal = linesMap['Catatan Tambahan'] || '';
+        document.getElementById('catatanTambahan').value = notesVal === '-' ? '' : notesVal;
+
+        currentPhotoBase64 = validExistingPhoto;
+        const photoBadge = document.getElementById('unifiedFileInfo');
+        if (validExistingPhoto) {
+            photoBadge.innerHTML = "✔ Menggunakan Foto Tersimpan (Bisa diganti)";
+            photoBadge.className = "file-status-badge success";
+        } else {
+            photoBadge.innerText = "Belum ada foto yang dipilih";
+            photoBadge.className = "file-status-badge";
+        }
+
+        document.getElementById('editModeBanner').style.display = 'block';
+        document.getElementById('editTargetInfo').innerText = `${item.waktu} — ${item.petugas}`;
+        document.getElementById('editSummaryHint').innerText = editedTroubleList.length > 0
+            ? `Item bermasalah dimuat ke form: ${editedTroubleList.join(' | ')}`
+            : `Seluruh item pada riwayat ini dimuat sesuai data tersimpan.`;
+
+        const submitBtn = document.getElementById('submitWeeklyBtn');
+        submitBtn.className = 'btn-submit editing';
+        submitBtn.innerHTML = '💾 Simpan Perubahan Riwayat';
+
+        document.getElementById('weeklyForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function cancelEditMode() {
+        editingTarget = null;
+        document.getElementById('editModeBanner').style.display = 'none';
+        document.getElementById('editTargetInfo').innerText = '-';
+        document.getElementById('editSummaryHint').innerText = '';
+        const submitBtn = document.getElementById('submitWeeklyBtn');
+        submitBtn.className = 'btn-submit';
+        submitBtn.innerHTML = '🚀 Kirim Laporan Mingguan';
+        document.getElementById('namaTeknisi').value = '';
+        resetWeeklyFormInputs();
+    }
+
+    function buildScreenCardsHtml(itemsArray) {
+        return itemsArray.map(item => {
+            const realIndex = reportHistory.indexOf(item);
+            const itemTime = parseTime(item.waktu);
+            const dDate = item.waktu.includes('T') ? item.waktu.replace('T', ' ').substring(0, 16) : item.waktu;
+            const analyzed = analyzeReportContent(item.laporan, itemTime);
+            const editBtnHtml = realIndex !== -1
+                ? `<button type="button" class="btn-edit-row no-print" onclick="startEditHistoryItem(${realIndex})">✏️ Edit</button>`
+                : '';
+
+            return `<div class="screen-history-card">
+                <div class="screen-card-top">
+                    <div class="screen-card-meta">
+                        <div class="screen-card-time">🕒 ${escapeHtml(dDate)}</div>
+                        <div class="screen-card-tech">👤 Teknisi: ${escapeHtml(item.petugas)}</div>
+                    </div>
+                    ${editBtnHtml}
+                </div>
+                <div class="detail-cell">
+                    <div style="font-weight:700; color:var(--brand-navy); margin-bottom:2px; font-size:10px; text-align:left;">[PENGECEKAN RO MINGGUAN]</div>
+                    ${analyzed.checklistHtml}
+                </div>
+                ${analyzed.notesBoxHtml}
+                ${renderScreenPhotoHtml(item.foto)}
+            </div>`;
+        }).join('');
+    }
+
+    function buildSinglePrintSlotHtml(item, reportNumber, totalReports, periodLabel) {
+        if (!item) {
+            return `<div class="print-slot-empty">Slot Laporan Tambahan • ${escapeHtml(periodLabel)}</div>`;
+        }
+        const itemTime = parseTime(item.waktu);
+        const dDate = item.waktu.includes('T') ? item.waktu.replace('T', ' ').substring(0, 16) : item.waktu;
+        const analyzed = analyzeReportContent(item.laporan, itemTime);
+        const photoSectionHtml = renderPrintSlotPhotoHtml(item.foto);
+
+        return `<div class="print-report-slot">
+            <div class="print-meta-bar">
+                <span>👤 Teknisi: ${escapeHtml(item.petugas || '-')}</span>
+                <span>🕒 Waktu: ${escapeHtml(dDate)}</span>
+                <span>📄 Laporan ${reportNumber} / ${totalReports}</span>
+            </div>
+            <div class="print-slot-body-grid">
+                <div class="print-slot-left detail-cell">
+                    ${analyzed.checklistHtml}
+                </div>
+                <div class="print-slot-right">
+                    ${analyzed.notesBoxHtml}
+                    ${photoSectionHtml}
+                </div>
+            </div>
+        </div>`;
+    }
+
+    function buildPrintTwoPerPageHtml(itemsArray, periodLabel) {
+        const total = itemsArray.length;
+        let rowsHtml = '';
+        for (let i = 0; i < total; i += 2) {
+            const firstItem = itemsArray[i];
+            const secondItem = itemsArray[i + 1] || null;
+            rowsHtml += `<tr>
+                <td>
+                    <div class="print-pair-page">
+                        ${buildSinglePrintSlotHtml(firstItem, i + 1, total, periodLabel)}
+                        ${buildSinglePrintSlotHtml(secondItem, i + 2, total, periodLabel)}
+                    </div>
+                </td>
+            </tr>`;
+        }
+        return rowsHtml;
+    }
+
+    function renderWeeklyHistory() {
+        const containerScreen = document.getElementById('weeklyHistoryBodyScreen');
+        const tbodyPrint = document.getElementById('weeklyHistoryBodyPrint');
+        const fB = document.getElementById('filterBulan').value;
+        const fT = document.getElementById('filterTahun').value;
+
+        renderWeeklyBreakdown(fB, fT);
+
+        const monthNamesObj = { "": "Semua Bulan", "01": "Januari", "02": "Februari", "03": "Maret", "04": "April", "05": "Mei", "06": "Juni", "07": "Juli", "08": "Agustus", "09": "September", "10": "Oktober", "11": "November", "12": "Desember" };
+        const periodStr = `${monthNamesObj[fB]} ${fT}`;
+        document.getElementById('printPeriodText').innerText = `Periode: ${periodStr}`;
+        document.getElementById('printFooterMeta').innerText = `Periode: ${periodStr}`;
+
+        let monthlyLogs = reportHistory.filter(x => {
+            if (!x.waktu || x.jenisLaporan !== 'Pengecekan Rutin RO') return false;
+            const d = parseSafeDate(x.waktu);
+            if (!d) return false;
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const y = String(d.getFullYear());
+            const mMonth = fB ? m === fB : true;
+            const mYear = fT ? y === fT : true;
+            return mMonth && mYear;
+        });
+
+        if (monthlyLogs.length === 0) {
+            containerScreen.innerHTML = `<div style="text-align:center; padding:16px; color:var(--text-muted); font-size:12px;">Tidak ada data riwayat.</div>`;
+            tbodyPrint.innerHTML = `<tr><td style="text-align:center;">Tidak ada data riwayat.</td></tr>`;
+            return;
+        }
+
+        const sortedAscAll = monthlyLogs.slice().sort((a, b) => parseTime(a.waktu) - parseTime(b.waktu));
+        tbodyPrint.innerHTML = buildPrintTwoPerPageHtml(sortedAscAll, periodStr);
+
+        let screenFiltered = monthlyLogs;
+        if (selectedWeekNo !== null) {
+            const targetYear = parseInt(fT, 10) || new Date().getFullYear();
+            const mIdx = fB ? (parseInt(fB, 10) - 1) : new Date().getMonth();
+            const weeks = buildMonthWeeks(targetYear, mIdx);
+            const activeWeek = weeks.find(w => w.weekNo === selectedWeekNo);
+            if (activeWeek) {
+                screenFiltered = monthlyLogs.filter(item => {
+                    const d = parseSafeDate(item.waktu);
+                    return d && d >= activeWeek.startBound && d <= activeWeek.endBound;
+                });
+            }
+        }
+
+        if (screenFiltered.length === 0) {
+            containerScreen.innerHTML = `<div style="text-align:center; padding:16px; color:var(--text-muted); font-size:12px;">Belum ada data riwayat pada Minggu ke-${selectedWeekNo}.</div>`;
+            return;
+        }
+
+        const sortedDescScreen = screenFiltered.slice().sort((a, b) => parseTime(b.waktu) - parseTime(a.waktu));
+        containerScreen.innerHTML = buildScreenCardsHtml(sortedDescScreen);
+    }
+
     function renderPartHistory() {
         const container = document.getElementById('partHistoryTableContainer');
 
@@ -991,7 +2681,7 @@
 
         reportHistory.forEach(item => {
             if (item.jenisLaporan === 'Penggantian Part RO') {
-                let p = item.laporan.split('|');
+                let p = (item.laporan || '').split('|');
                 let namaPart = p[1] ? p[1].trim() : '';
                 if (logsByPart[namaPart] !== undefined) {
                     logsByPart[namaPart].push(item);
@@ -1001,7 +2691,6 @@
 
         let html = '';
 
-        // 1. --- TABEL TRIWULAN ---
         let triwulanParts = [...partsList.group2, ...partsList.group3];
         html += `<div class="sub-section-header bg-hd-reguler" style="margin-top:20px; display:flex; justify-content:space-between; align-items:center;">
                     <span>⏱️ INTERVAL TRIWULAN</span>
@@ -1024,11 +2713,16 @@
                     </thead>
                     <tbody>`;
         triwulanParts.forEach(part => {
-            let logs = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.tw.toString()));
-            let tw1='', tw2='', tw3='', tw4='';
-            
+            let logs = logsByPart[part.name].filter(x => {
+                const d = parseSafeDate(x.waktu);
+                return d && d.getFullYear() === matrixYears.tw;
+            });
+            let tw1 = '', tw2 = '', tw3 = '', tw4 = '';
+
             logs.forEach(l => {
-                let month = parseInt(l.waktu.substring(5, 7));
+                const d = parseSafeDate(l.waktu);
+                if (!d) return;
+                let month = d.getMonth() + 1;
                 let content = formatCell(l);
                 if (month >= 1 && month <= 3) tw1 += content;
                 else if (month >= 4 && month <= 6) tw2 += content;
@@ -1037,16 +2731,15 @@
             });
 
             html += `<tr>
-                        <td><b>${part.name}</b></td>
-                        <td>${tw1 || '<span style="color:#cbd5e1">-</span>'}</td>
-                        <td>${tw2 || '<span style="color:#cbd5e1">-</span>'}</td>
-                        <td>${tw3 || '<span style="color:#cbd5e1">-</span>'}</td>
-                        <td>${tw4 || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td><b>${escapeHtml(part.name)}</b></td>
+                        <td style="text-align:center;">${tw1 || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td style="text-align:center;">${tw2 || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td style="text-align:center;">${tw3 || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td style="text-align:center;">${tw4 || '<span style="color:#cbd5e1">-</span>'}</td>
                      </tr>`;
         });
         html += `</tbody></table>`;
 
-        // 2. --- TABEL 1 TAHUNAN ---
         let tahunanParts = [...partsList.group4];
         html += `<div class="sub-section-header bg-hd-isolasi">⏱️ INTERVAL 1 TAHUN</div>`;
         html += `<table class="styled-table" style="margin-bottom:20px; table-layout: fixed; word-wrap: break-word;">
@@ -1060,19 +2753,19 @@
                     </thead>
                     <tbody>`;
         tahunanParts.forEach(part => {
-            let logsCol1 = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.y1_1.toString()));
-            let logsCol2 = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.y1_2.toString()));
-            let logsCol3 = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.y1_3.toString()));
+            const filterYr = (yr) => logsByPart[part.name].filter(x => {
+                const d = parseSafeDate(x.waktu);
+                return d && d.getFullYear() === yr;
+            });
             html += `<tr>
-                        <td><b>${part.name}</b></td>
-                        <td>${logsCol1.map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
-                        <td>${logsCol2.map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
-                        <td>${logsCol3.map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td><b>${escapeHtml(part.name)}</b></td>
+                        <td style="text-align:center;">${filterYr(matrixYears.y1_1).map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td style="text-align:center;">${filterYr(matrixYears.y1_2).map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td style="text-align:center;">${filterYr(matrixYears.y1_3).map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
                      </tr>`;
         });
         html += `</tbody></table>`;
 
-        // 3. --- TABEL 2 TAHUNAN ---
         let duaTahunParts = [...partsList.group1];
         html += `<div class="sub-section-header bg-cssu">⏱️ INTERVAL 2 TAHUN</div>`;
         html += `<table class="styled-table" style="margin-bottom:20px; table-layout: fixed; word-wrap: break-word;">
@@ -1086,14 +2779,15 @@
                     </thead>
                     <tbody>`;
         duaTahunParts.forEach(part => {
-            let logsCol1 = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.y2_1.toString()));
-            let logsCol2 = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.y2_2.toString()));
-            let logsCol3 = logsByPart[part.name].filter(x => x.waktu.startsWith(matrixYears.y2_3.toString()));
+            const filterYr = (yr) => logsByPart[part.name].filter(x => {
+                const d = parseSafeDate(x.waktu);
+                return d && d.getFullYear() === yr;
+            });
             html += `<tr>
-                        <td><b>${part.name}</b></td>
-                        <td>${logsCol1.map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
-                        <td>${logsCol2.map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
-                        <td>${logsCol3.map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td><b>${escapeHtml(part.name)}</b></td>
+                        <td style="text-align:center;">${filterYr(matrixYears.y2_1).map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td style="text-align:center;">${filterYr(matrixYears.y2_2).map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
+                        <td style="text-align:center;">${filterYr(matrixYears.y2_3).map(formatCell).join('') || '<span style="color:#cbd5e1">-</span>'}</td>
                      </tr>`;
         });
         html += `</tbody></table>`;
@@ -1102,22 +2796,50 @@
     }
 
     function formatCell(item) {
-        let p = item.laporan.split('|');
+        let p = (item.laporan || '').split('|');
         let dDate = item.waktu.includes('T') ? item.waktu.replace('T', ' ').substring(0, 10) : item.waktu.substring(0, 10);
         let catatan = p[2] || '-';
-        
-        let fHtml = item.foto && item.foto.length > 50
-            ? `<br><img src="${item.foto}" style="width:35px; height:35px; object-fit:cover; border-radius:4px; cursor:pointer; margin-top:4px;" onclick="openPhotoModal('${item.foto}')">`
+        let fHtml = isLikelyValidPhoto(item.foto)
+            ? `<br>${renderThumbImgHtml(item.foto, 35, 'margin-top:4px;')}`
             : '';
-            
+
         return `<div class="cell-log" style="padding-bottom:6px; margin-bottom:6px; border-bottom:1px dashed #e2e8f0;">
-                    <div style="font-size:10px; font-weight:700; color:var(--brand-blue);">${dDate}</div>
-                    <div style="font-size:9px; color:#64748b;">👤 ${item.petugas}</div>
-                    <div style="font-size:10px; margin-top:2px;">${catatan}${fHtml}</div>
+                    <div style="font-size:10px; font-weight:700; color:var(--brand-blue);">${escapeHtml(dDate)}</div>
+                    <div style="font-size:9px; color:#64748b;">👤 ${escapeHtml(item.petugas)}</div>
+                    <div style="font-size:10px; margin-top:2px;">${escapeHtml(catatan)}${fHtml}</div>
                 </div>`;
     }
 
-    // ==============================================================================
+    function resetWeeklyFormInputs() {
+        document.getElementById('catatanTambahan').value = "";
+        currentPhotoBase64 = "";
+        document.getElementById('unifiedFileInfo').innerText = "Belum ada foto yang dipilih";
+        document.getElementById('unifiedFileInfo').className = "file-status-badge";
+
+        const chk = document.getElementById('chkSemuaFilter');
+        if (chk) chk.checked = false;
+
+        document.querySelectorAll('#weeklyForm .field-row-group').forEach(g => {
+            g.classList.remove('is-editing-highlight');
+        });
+
+        document.querySelectorAll('#weeklyForm select').forEach(sel => {
+            sel.disabled = false;
+            sel.selectedIndex = 0;
+            if (sel.id !== 'air_garam') {
+                const nextInput = sel.closest('.field-row-group')?.querySelector('.input-catatan');
+                if (nextInput) {
+                    nextInput.style.display = 'none';
+                    nextInput.value = '';
+                    nextInput.required = false;
+                }
+            }
+        });
+        document.getElementById('catatan_garam_container').style.display = 'none';
+        document.getElementById('jumlah_garam').value = '';
+        document.getElementById('jumlah_garam').required = false;
+        setNow();
+    }
 
     document.getElementById('weeklyForm').addEventListener('submit', function(e) {
         e.preventDefault();
@@ -1136,24 +2858,72 @@
             `• LAB & CSSU: Tangki(${v('lab_cssu_tangki')})${n('lab_cssu_tangki', 'catatan_lab_cssu_tangki')}, Selenoid(${v('lab_cssu_selenoid')})${n('lab_cssu_selenoid', 'catatan_lab_cssu_selenoid')}, Pompa(${v('lab_cssu_pompa')})${n('lab_cssu_pompa', 'catatan_lab_cssu_pompa')}\n` +
             `• Catatan Tambahan: ${v('catatanTambahan') || '-'}`;
 
-        submitToServer({ waktu: `${v('tglCheck')} ${v('jamCheck')}`, petugas: v('namaTeknisi'), jenisLaporan: "Pengecekan Rutin RO", laporan: lap, foto: currentPhotoBase64 }, "Laporan Mingguan Disimpan!");
+        const isEditing = !!editingTarget;
+        const photoToSend = currentPhotoBase64 || (isEditing ? editingTarget.originalFoto : "");
+
+        const payload = {
+            waktu: `${v('tglCheck')} ${v('jamCheck')}`,
+            petugas: v('namaTeknisi'),
+            jenisLaporan: "Pengecekan Rutin RO",
+            laporan: lap,
+            foto: photoToSend
+        };
+
+        if (isEditing) {
+            payload.action = "update";
+            payload.originalWaktu = editingTarget.originalWaktu;
+            payload.originalPetugas = editingTarget.originalPetugas;
+            payload.originalJenisLaporan = editingTarget.originalJenisLaporan;
+            if (reportHistory[editingTarget.index]) {
+                reportHistory[editingTarget.index] = {
+                    ...reportHistory[editingTarget.index],
+                    ...payload
+                };
+            }
+        }
+
+        submitToServer(
+            payload,
+            isEditing ? "Perubahan Riwayat Berhasil Disimpan!" : "Laporan Mingguan Disimpan!",
+            () => {
+                if (isEditing) {
+                    editingTarget = null;
+                    document.getElementById('editModeBanner').style.display = 'none';
+                    document.getElementById('editTargetInfo').innerText = '-';
+                    document.getElementById('editSummaryHint').innerText = '';
+                    const submitBtn = document.getElementById('submitWeeklyBtn');
+                    submitBtn.className = 'btn-submit';
+                    submitBtn.innerHTML = '🚀 Kirim Laporan Mingguan';
+                    document.getElementById('namaTeknisi').value = '';
+                }
+                resetWeeklyFormInputs();
+                calculatePendingAndGroupLogs();
+                renderWeeklyHistory();
+                checkWeeklyStatus();
+            }
+        );
     });
 
-    function submitToServer(payload, successMsg) {
+    function submitToServer(payload, successMsg, onSuccess) {
         document.getElementById('loadingOverlay').style.display = 'flex';
         fetch(GOOGLE_SHEET_API_URL, { method: 'POST', body: JSON.stringify(payload) })
-        .then(res => res.json())
-        .then(data => {
-            document.getElementById('loadingOverlay').style.display = 'none';
-            alert(successMsg);
-            currentPhotoBase64 = ""; document.getElementById('catatanTambahan').value = "";
-            document.getElementById('unifiedFileInfo').innerText = "Belum ada foto yang dipilih"; 
-            document.getElementById('unifiedFileInfo').className = "file-status-badge";
-            fetchData();
-        })
-        .catch(err => { document.getElementById('loadingOverlay').style.display = 'none'; alert("Terjadi kesalahan koneksi."); });
+            .then(res => res.json())
+            .then(() => {
+                document.getElementById('loadingOverlay').style.display = 'none';
+                alert(successMsg);
+                if (typeof onSuccess === 'function') onSuccess();
+                fetchData();
+            })
+            .catch(() => {
+                document.getElementById('loadingOverlay').style.display = 'none';
+                alert("Terjadi kesalahan koneksi.");
+            });
     }
 
+    renderWeeklyBreakdown(
+        document.getElementById('filterBulan').value,
+        document.getElementById('filterTahun').value
+    );
     fetchData();
 </script>
 </body>
